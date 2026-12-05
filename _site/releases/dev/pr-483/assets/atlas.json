@@ -7718,7 +7718,7 @@
 					},
 					"frame": {
 						"x": 567,
-						"y": 361,
+						"y": 387,
 						"w": 32,
 						"h": 16
 					}
@@ -7780,8 +7780,8 @@
 						"h": 10
 					},
 					"frame": {
-						"x": 567,
-						"y": 427,
+						"x": 565,
+						"y": 473,
 						"w": 20,
 						"h": 20
 					}
@@ -8054,7 +8054,7 @@
 					},
 					"frame": {
 						"x": 567,
-						"y": 379,
+						"y": 405,
 						"w": 26,
 						"h": 22
 					}
@@ -8095,8 +8095,8 @@
 						"h": 12
 					},
 					"frame": {
-						"x": 173,
-						"y": 299,
+						"x": 319,
+						"y": 509,
 						"w": 28,
 						"h": 24
 					}
@@ -8249,6 +8249,27 @@
 					}
 				},
 				{
+					"filename": "ui/button-icons/next-turn",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 6,
+						"h": 10
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 6,
+						"h": 10
+					},
+					"frame": {
+						"x": 587,
+						"y": 429,
+						"w": 12,
+						"h": 20
+					}
+				},
+				{
 					"filename": "ui/button-icons/person-crown",
 					"rotated": false,
 					"trimmed": true,
@@ -8354,6 +8375,27 @@
 					}
 				},
 				{
+					"filename": "ui/button-icons/prev-turn",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 6,
+						"h": 10
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 6,
+						"h": 10
+					},
+					"frame": {
+						"x": 587,
+						"y": 503,
+						"w": 12,
+						"h": 20
+					}
+				},
+				{
 					"filename": "ui/button-icons/redo",
 					"rotated": false,
 					"trimmed": true,
@@ -8410,8 +8452,8 @@
 						"h": 12
 					},
 					"frame": {
-						"x": 319,
-						"y": 509,
+						"x": 567,
+						"y": 361,
 						"w": 28,
 						"h": 24
 					}
@@ -8498,6 +8540,48 @@
 						"y": 241,
 						"w": 40,
 						"h": 40
+					}
+				},
+				{
+					"filename": "ui/button-icons/skip-to-end",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 10,
+						"h": 10
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 10,
+						"h": 10
+					},
+					"frame": {
+						"x": 565,
+						"y": 495,
+						"w": 20,
+						"h": 20
+					}
+				},
+				{
+					"filename": "ui/button-icons/skip-to-start",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 10,
+						"h": 10
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 10,
+						"h": 10
+					},
+					"frame": {
+						"x": 565,
+						"y": 517,
+						"w": 20,
+						"h": 20
 					}
 				},
 				{
@@ -8620,8 +8704,8 @@
 						"h": 9
 					},
 					"frame": {
-						"x": 203,
-						"y": 295,
+						"x": 533,
+						"y": 429,
 						"w": 24,
 						"h": 18
 					}
@@ -8683,8 +8767,8 @@
 						"h": 11
 					},
 					"frame": {
-						"x": 567,
-						"y": 403,
+						"x": 565,
+						"y": 429,
 						"w": 20,
 						"h": 22
 					}
@@ -9313,8 +9397,8 @@
 						"h": 14
 					},
 					"frame": {
-						"x": 553,
-						"y": 447,
+						"x": 587,
+						"y": 473,
 						"w": 12,
 						"h": 28
 					}
@@ -9397,14 +9481,35 @@
 						"h": 9
 					},
 					"frame": {
-						"x": 229,
-						"y": 295,
+						"x": 565,
+						"y": 453,
 						"w": 24,
 						"h": 18
 					}
 				},
 				{
-					"filename": "ui/mini-icons/next-turn",
+					"filename": "ui/mini-icons/more",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 26,
+						"h": 6
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 26,
+						"h": 6
+					},
+					"frame": {
+						"x": 173,
+						"y": 299,
+						"w": 52,
+						"h": 12
+					}
+				},
+				{
+					"filename": "ui/mini-icons/pause",
 					"rotated": false,
 					"trimmed": true,
 					"sourceSize": {
@@ -9425,27 +9530,6 @@
 					}
 				},
 				{
-					"filename": "ui/mini-icons/pause",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 7,
-						"h": 8
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 7,
-						"h": 8
-					},
-					"frame": {
-						"x": 557,
-						"y": 99,
-						"w": 14,
-						"h": 16
-					}
-				},
-				{
 					"filename": "ui/mini-icons/play",
 					"rotated": false,
 					"trimmed": true,
@@ -9460,72 +9544,9 @@
 						"h": 8
 					},
 					"frame": {
-						"x": 557,
-						"y": 117,
+						"x": 549,
+						"y": 487,
 						"w": 14,
-						"h": 16
-					}
-				},
-				{
-					"filename": "ui/mini-icons/prev-turn",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 7,
-						"h": 8
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 7,
-						"h": 8
-					},
-					"frame": {
-						"x": 557,
-						"y": 135,
-						"w": 14,
-						"h": 16
-					}
-				},
-				{
-					"filename": "ui/mini-icons/skip-to-end",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 10,
-						"h": 8
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 10,
-						"h": 8
-					},
-					"frame": {
-						"x": 567,
-						"y": 449,
-						"w": 20,
-						"h": 16
-					}
-				},
-				{
-					"filename": "ui/mini-icons/skip-to-start",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 10,
-						"h": 8
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 10,
-						"h": 8
-					},
-					"frame": {
-						"x": 567,
-						"y": 467,
-						"w": 20,
 						"h": 16
 					}
 				},
@@ -9607,8 +9628,8 @@
 						"h": 8
 					},
 					"frame": {
-						"x": 533,
-						"y": 429,
+						"x": 227,
+						"y": 295,
 						"w": 30,
 						"h": 16
 					}
@@ -9775,8 +9796,8 @@
 						"h": 16
 					},
 					"frame": {
-						"x": 595,
-						"y": 379,
+						"x": 559,
+						"y": 429,
 						"w": 4,
 						"h": 32
 					}
