@@ -1,6 +1,88 @@
 
 
 ---
+v2.38.5 <small>released 2026-12-05</small>
+- rewind button now available while spectating enemy turn
+- undo button now remains available after you end turn until the first rival makes a move
+- rewind mode overhaul: supports hotkeys and includes a clickable timeline for easier navigation
+- menu button while watching replay opens the replay's own menu: it shows the replays details and allows various actions with the level and the replay
+- desktop replay UI: spectating mode hotkeys
+- phones replay UI: can now pause and change replay speed
+- replays show the games history chart for overview and navigation; tap the turn label to open it
+- right-click one of your units to make it stop jumping for the turn, making auto-attack and muster modes ignore it; right-click again to wake it
+- right-click your town to make all its province's units stand ground, and again to wake them all
+- replays open paused with the island's intro and whose game it is (on phones too)
+- sandbox mode: sandbox games allow infinite rewinds and map editing and changing difficulty mid-session, but don't count towards progress
+- "Play from here" feature for replays - continue playing in sandbox mode from any point in the replay
+- replays remember latest selected spectating speed separately from the rival turn speed
+- replays on large screens have a history chart of every faction's land
+- replays on large screens: the power bar gives way to a timeline of the round's moves, which you can click to jump through
+- the power bar gets a new look and clicking it selects next province of the given faction
+- replays have download and play-from-here buttons on the sides of the replay panel
+- Chronicles are now reachable in the sidebar also on title and play screen
+- phones: a pause button in the left corner pauses the rivals' turn and replays, and a second tap brings out Rewind and the other actions
+- phones: the speed button shows the speed as three triangles, one more filled for each faster speed, and picks it without playing
+- phones: replays show the round as a bar of plays; tap a block or drag along it to jump through the round
+- a sandbox game shows Edit Island among the level menu's main actions, and EDIT in the action column on phones
+- phones, My Realm shows your latest battles at the top
+- phones: the rivals' turn shows a taller power bar and no turn label
+- phones: in replays, the right corner skips to the next turn and keeps playing
+- minor: rewind now offered also on victory screen
+- minor: the rewind key (R) now also works on the defeat screen
+- minor: double-click or double-tap an island on the map or in the island list to start it right away, finished islands included
+- minor: the title screen tells you when your browser can't store My Realm (some private modes and embedded pages), and hides My Realm's button
+- minor: the island's name in the intro panel at the start of a game now opens the menu, as it does in the corner later
+- minor: a replay's address in the browser opens that replay again, so reloading the page no longer starts its level
+- minor: the speed and turn buttons of the rivals' turn and replays on desktop are bigger
+- minor: on phones, a paused replay's turn buttons are bigger, and holding one jumps to the first or the last turn
+- minor: leaving a replay opened from a file or a link now goes to My Realm with your Chronicles open
+- minor: on phones, the menu's tabs for Settings, Feedback and Help show as icons after a divider, apart from the screen's own pages
+- minor: on phones, the map editor's tabs follow the large screens' order, and the menu opens Generate on a blank new island
+- minor: numerous small layout, icon and transition tweaks
+- minor: a Normal victory shines white behind its silver trophy
+- minor: the replay menu's BACK TO RESULTS has a new icon
+- minor: a sandbox win's victory screen shines white instead of gold
+- minor: SANDBOX on the victory screen no longer asks for confirmation
+- minor: at the end of a replay the speed buttons stay pressed in, as there is nothing left to play
+- minor: watching the rivals play on after a defeat now says "Spectating..." instead of "Waiting for rivals..."
+- minor: on phones, the replay's FROM HERE and DOWNLOAD buttons are now TAKE OVER and SAVE, and its action icons share one size
+- minor: on phones, a stored replay's PLAY button is now RESTART
+- minor: imported replays now show when they can't be verified or were played with debug tools, and a replay edited by hand asks before loading
+- minor: on phones, the replay's turn label lights up like the large screens' turn button when pressed
+- minor: on phones, the buttons and plates along the bottom of the map share a thin line where they meet
+- bugfix: restarting a conquest or custom island no longer crashes after you rewound out of a defeat and reloaded the game
+- bugfix: a dropped connection while the game loads now asks you to check your connection instead of showing an error id
+- bugfix: a storage hiccup in the browser (e.g. after the tab sat in the background) no longer shows an error popup
+- bugfix: when a screen fails to open, the game asks you to reload instead of leaving a half-open screen
+- bugfix: a quick second click or tap on the map no longer gets taken for a drag
+- bugfix: ☰, Escape or the level icon no longer leave a replay with a single tap
+- bugfix: tapping a tile on a phone shows its tooltip again
+- bugfix: on phones, the "moving villager" bar at the top no longer stays stuck on screen in some browsers (e.g. Opera)
+- bugfix: opening the menu while watching a replay no longer resets its turn counter to the turn on screen
+- bugfix: the level header comes back after a rewind from the defeat screen
+- bugfix: a town that a rival rebuilds from ruins now shows its region's level right away instead of after the rival's turn
+- bugfix: right-clicking your unit that can still move makes it stand its ground instead of undoing its move
+- bugfix: watching a replay or skipping a paused rival turn no longer changes your rival turn speed
+- bugfix: next turn in a replay now reaches the very end of the game
+- bugfix: skipping or resuming the rivals' turn while an AI was thinking could make it play its turn twice
+- bugfix: cancelling a rewind during the rivals' turn could leave the game stuck with no rival playing
+- bugfix: on phones, the map editor opened with ✎ from a game now responds to taps on the map
+- minor bugfix: tapping COPY LINK again while the server was still sharing an island no longer warns that another profile shares it
+- minor bugfix: sharing an island no longer blames another profile when the server refused it for another reason
+- minor bugfix: leaving a replay after a game now ends that game as leaving its victory or defeat screen does, and Escape there goes back to the victory or defeat screen
+- minor bugfix: dragging the map on the left side of the screen now works in replays
+- minor bugfix: cancelling a rewind during a rival's turn lets the rival play on instead of rewinding to the end of your turn
+- minor bugfix: a replay's PLAY FROM HERE no longer takes over a game from after it ended
+- minor bugfix: fixed the wording of two hints in the Troublemaker tutorial
+- minor bugfix: a theme change now recolors the shopping tray right away
+- minor bugfix: the province panel and the corner buttons no longer look blurry at some window sizes
+- minor bugfix: the hearts no longer show during the rivals' first turn, where rewinding restarts the level for free
+- minor bugfix: on phones, the map editor's corner button shows the bucket and spade engraved while you edit a game, and its swords at their usual size otherwise
+- minor bugfix: on phones, the error message's Discord button stands above RELOAD instead of running off the screen
+- minor bugfix: on phones, the ∞ beside the hearts above undo is dark like on large screens, instead of white
+- minor bugfix: the map editor's tool icon no longer stays by the mouse pointer after Resume takes you back to the game
+
+---
 v2.38.4 <small>released 2026-11-28</small>
 - bugfix: quick Shift-clicks (or Muster taps) on a tile no longer upgrade the unit you just bought there before it has arrived
 - bugfix: on iPhones and iPads, the game keeps saving your islands and games after you come back to its tab

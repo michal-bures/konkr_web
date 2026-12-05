@@ -2,8 +2,29 @@
 <html lang='en'>
 <head>
 
-    <base href='/releases/2.38.4/'>
+    <base href='/releases/2.38.5/'>
     <meta charset='UTF-8'>
+    <script>
+        // ?noLocalStorage and ?noIndexedDB take storage away before anything else runs, as blocked site data and some
+        // private modes and embedded frames do (docs/dev/debugging.md). Not in releases. ES5, like the browser check
+        (function () {
+            if ('production' === 'production') return
+            // names in any case, like urlParams() in src/config/urlFlags.ts
+            var params = {}
+            new URLSearchParams(window.location.search).forEach(function (value, name) { params[name.toLowerCase()] = value })
+            if ('nolocalstorage' in params) {
+                Object.defineProperty(window, 'localStorage', {
+                    configurable: true,
+                    get: function () { throw new DOMException('Access is denied for this document.', 'SecurityError') }
+                })
+                console.warn('?noLocalStorage: localStorage throws a SecurityError')
+            }
+            if ('noindexeddb' in params) {
+                Object.defineProperty(window, 'indexedDB', { configurable: true, value: undefined })
+                console.warn('?noIndexedDB: there is no indexedDB')
+            }
+        })()
+    </script>
     <meta name='description'
           content='A free turn-based strategy game that runs in your browser. Expand your kingdom, build up your economy and crush your enemies!'>
     <meta name='keywords'
@@ -52,9 +73,9 @@
             }
         })()
     </script>
-  <script type="module" crossorigin src="./index-jx4fdRHk.js"></script>
-  <link rel="modulepreload" crossorigin href="./rolldown-runtime-Ud4sMWyZ.js">
-  <link rel="modulepreload" crossorigin href="./vendors-Cy0iIul3.js">
+  <script type="module" crossorigin src="./index-D-BqYi6f.js"></script>
+  <link rel="modulepreload" crossorigin href="./rolldown-runtime-Dkj5QWjl.js">
+  <link rel="modulepreload" crossorigin href="./vendors-DT0bew_-.js">
 </head>
 <body class='center-screen'>
 <div id='footer-placeholder'>
@@ -126,7 +147,7 @@
     }
 </script>
 <script>
-    const BUILD_NUMBER = '2.38.4'
+    const BUILD_NUMBER = '2.38.5'
     const BUILD_LABEL = ''
     const SW_ENABLE = true
 
