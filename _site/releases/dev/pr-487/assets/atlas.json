@@ -8264,7 +8264,7 @@
 					},
 					"frame": {
 						"x": 559,
-						"y": 65,
+						"y": 59,
 						"w": 12,
 						"h": 20
 					}
@@ -8390,7 +8390,7 @@
 					},
 					"frame": {
 						"x": 557,
-						"y": 87,
+						"y": 81,
 						"w": 12,
 						"h": 20
 					}
@@ -9383,24 +9383,45 @@
 					}
 				},
 				{
-					"filename": "ui/mini-icons/chevrons-up-down",
+					"filename": "ui/mini-icons/chevron-down",
 					"rotated": false,
 					"trimmed": true,
 					"sourceSize": {
 						"w": 6,
-						"h": 14
+						"h": 4
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
 						"w": 6,
-						"h": 14
+						"h": 4
+					},
+					"frame": {
+						"x": 213,
+						"y": 527,
+						"w": 12,
+						"h": 8
+					}
+				},
+				{
+					"filename": "ui/mini-icons/chevrons-up-down",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 6,
+						"h": 11
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 6,
+						"h": 11
 					},
 					"frame": {
 						"x": 559,
 						"y": 35,
 						"w": 12,
-						"h": 28
+						"h": 22
 					}
 				},
 				{
