@@ -1,6 +1,15 @@
 
 
 ---
+v2.38.6 <small>released 2026-12-06</small>
+- on phones, tapping your province's coins panel now opens its income and expenses, as on large screens
+- the replay turn buttons are now wooden like the speed buttons and sit together on the left, with the turn number to their right
+- in rewind mode, the step buttons form one group on the left, with the rewind button to their right over the picked turn
+- minor: the replay turn buttons are disabled at the start and the end of the replay, where they can't go any further
+- minor: phones show the rewind step buttons as one group on the left, with the turn to go back to right of them, like large screens
+- minor bugfix: the map editor's brush preview shrinks back to one hex as soon as you release Shift after painting with the large brush
+
+---
 v2.38.5 <small>released 2026-12-05</small>
 - rewind button now available while spectating enemy turn
 - undo button now remains available after you end turn until the first rival makes a move
