@@ -35,7 +35,7 @@ You can enter sandbox mode in a few different ways:
 The rewind screen now comes with hotkeys (A/D or arrow keys to navigate, E to confirm) and a clickable timeline for easier navigation.
 
 </div>
-<img src="/img/blog/rewind-timeline.png" alt="Rewind timeline"/>
+<img src="/img/blog/rewind-controls.png" alt="Rewind controls"/>
 </div>
 
 ## New Replay viewer features
