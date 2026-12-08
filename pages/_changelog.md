@@ -1,6 +1,36 @@
 
 
 ---
+v2.38.7 <small>released 2026-12-08</small>
+- units you station (right-click) now show a shield and stay stationed until you move them (even on next turn)
+- new alternate hotkeys: Z and Ctrl+Z (Cmd+Z on a Mac) for undo, Delete for bulldozer in the map editor
+- a tap anywhere on the map closes the level's intro
+- phones: a long press on a unit stations it, like a right-click
+- phones: [?] button in the topbar slides out the tooltip of the unit you hold
+- phones: the muster mode topbar now gets lock (stay in muster mode after click) and shield (toggle station all units) buttons
+- a redo hotkey brings back what you last undid
+- hovering the power bar shows every rival's face, also during your own turn
+- you can drag the rewind timeline, or scroll the mouse wheel over it, to move through your past turns and moves
+- Coat of Arms: a new button moves your emblem to the top left or top right corner of the shield
+- minor: a unit stays stationed when another unit merges into it
+- minor: phones: muster mode lights up every town of the province
+- minor: a tap anywhere on the map closes the level's intro
+- minor: on phones, a chevron button at the right end of the coins panel now opens the province ledger, instead of a tap anywhere on the panel
+- minor: the REPLAY button on the victory and defeat screens is now called REWATCH
+- minor: KEEP WATCHING after a defeat no longer moves the map when the whole island is already in view
+- bugfix: undoing a purchase onto another unit now also takes back that unit's moves, as undoing a dragged merge does
+- bugfix: when the camera pans to a move or a province, it no longer leaves it half hidden behind the bottom panel or the replay chart
+- bugfix: switching from one unit in the shop to another now shows the new unit's cost and upkeep above the province budget
+- bugfix: the title screen no longer shows the island of an earlier game without a Continue button
+- bugfix: a villager bought with shift-click could get stuck as a see-through ghost by its town instead of reaching its tile
+- bugfix: KEEP WATCHING after a defeat keeps the island's theme, so the night of a Ghosts island no longer lifts
+- minor bugfix: right-clicking a town whose units have all moved no longer picks up a new villager
+- minor bugfix: phones: the chevron on a replay's turn plate no longer starts white
+- minor bugfix: the map editor's tool hints now say how removing really works: ctrl-click, or a tap on touch screens
+- minor bugfix: Continue on a title screen left open no longer starts the game over after another tab set it aside
+- minor bugfix: when you hold Shift, a unit that just conquered a hex now shows its + upgrade mark
+
+---
 v2.38.6 <small>released 2026-12-06</small>
 - on phones, tapping your province's coins panel now opens its income and expenses, as on large screens
 - the replay turn buttons are now wooden like the speed buttons and sit together on the left, with the turn number to their right
