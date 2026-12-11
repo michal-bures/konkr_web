@@ -9233,7 +9233,7 @@
 						"h": 20
 					},
 					"frame": {
-						"x": 201,
+						"x": 243,
 						"y": 901,
 						"w": 38,
 						"h": 40
@@ -9450,27 +9450,6 @@
 					}
 				},
 				{
-					"filename": "ui/level-features/off-book",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 19,
-						"h": 20
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 19,
-						"h": 20
-					},
-					"frame": {
-						"x": 241,
-						"y": 901,
-						"w": 38,
-						"h": 40
-					}
-				},
-				{
 					"filename": "ui/level-features/presents",
 					"rotated": false,
 					"trimmed": true,
@@ -9572,6 +9551,27 @@
 						"x": 261,
 						"y": 649,
 						"w": 30,
+						"h": 40
+					}
+				},
+				{
+					"filename": "ui/level-features/witchcraft",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 20,
+						"h": 20
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 20,
+						"h": 20
+					},
+					"frame": {
+						"x": 201,
+						"y": 901,
+						"w": 40,
 						"h": 40
 					}
 				},
