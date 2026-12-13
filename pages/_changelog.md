@@ -1,6 +1,23 @@
 
 
 ---
+v2.38.8 <small>released 2026-12-13</small>
+- if you rewind and then rewind again without making a move, it resumes the previous rewinds instead of costing another life
+- level info on victory screen made more readable and you can download replay directly from the victory screen 
+- Chronicles entries show their turn count
+- "Take over" in replays shows the sandbox icon and asks before playing on as a sandbox game
+- My Realm: rename sits beside the island's name in its details, and a wrench there and on island cards opens Edit and the other actions
+- My Realm: favorites and Conquered Isles offer Continue only for the game in progress, Play otherwise
+- the game now runs on Phaser 4.3, which brings slightly better performance and hopefully no new bugs
+- minor: after a rewind mid-turn, redo (Y) brings back the moves you rewound past, up to the end of that turn
+- minor: the replay card and menu got several tweaks, e.g. an ⓘ details button, wider buttons, the turn and difficulty in the menu, etc.
+- minor: the victory screen's island name and result sit above the light beams, where they read better
+- minor: My Realm no longer stutters on entry while it draws the island previews
+- bugfix: the game no longer crashes while starting on some Android phones
+- minor bugfix: a unit forced to retreat again mid-retreat no longer leaves its figure on the hex it fled to
+- minor bugfix: a few small layout fixes on the replay intro and the victory screen
+
+---
 v2.38.7 <small>released 2026-12-08</small>
 - units you station (right-click) now show a shield and stay stationed until you move them (even on next turn)
 - new alternate hotkeys: Z and Ctrl+Z (Cmd+Z on a Mac) for undo, Delete for bulldozer in the map editor
