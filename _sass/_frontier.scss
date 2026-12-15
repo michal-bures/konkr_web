@@ -1,0 +1,144 @@
+// The Frontier (pages/05-frontier.md): boards of plan cards placed by the roadmap reader, lines as SVG behind them.
+// Narrower than a board, the cards stack into a list and the lines give way to "After ..." notes.
+$frontier-list-below: 940px;
+$frontier-glow: #f2b632;
+
+.frontier-section {
+    margin-top: $spacing-unit * 1.5;
+
+    h2 {
+        font-family: $title-font-family;
+        margin-bottom: 0;
+    }
+}
+
+.frontier-board-summary {
+    color: $grey-color;
+}
+
+.frontier-board {
+    position: relative;
+    margin: $spacing-unit * 0.5 auto 0;
+}
+
+.frontier-lines {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+
+    path {
+        fill: none;
+        stroke: $background-color;
+        stroke-width: 2;
+        stroke-linejoin: round;
+    }
+
+    marker path {
+        fill: $background-color;
+        stroke: none;
+    }
+}
+
+.frontier-card {
+    position: absolute;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: $spacing-unit * 0.35 $spacing-unit * 0.45;
+    border-radius: 12px;
+    border: 2px solid $background-color;
+    background: $white;
+    font-size: $small-font-size;
+    line-height: 1.35;
+
+    h3 {
+        font-size: 1.15em;
+        margin: 0 0 $spacing-unit * 0.15;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    &.is-active {
+        border-color: $frontier-glow;
+        box-shadow: 0 0 0 2px $frontier-glow, 0 0 18px rgba($frontier-glow, 0.75);
+    }
+
+    &.is-done {
+        background: $content-background-color-darker;
+        border-color: lighten($background-color, 25%);
+        color: $grey-color-dark;
+    }
+
+    &:target {
+        outline: 3px dashed $brand-color;
+        outline-offset: 3px;
+    }
+}
+
+.frontier-state {
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $grey-color;
+
+    .is-active & {
+        color: darken($frontier-glow, 25%);
+    }
+}
+
+.frontier-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+// the lines say this on a board
+.frontier-after {
+    display: none;
+}
+
+.frontier-chip,
+.frontier-discord {
+    display: inline-block;
+    margin-top: $spacing-unit * 0.15;
+    font-size: 0.85em;
+}
+
+.frontier-chip {
+    padding: 0 0.5em;
+    border-radius: 1em;
+    background: $content-background-color-darker;
+}
+
+@media screen and (max-width: $frontier-list-below) {
+    .frontier-board {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .frontier-lines {
+        display: none;
+    }
+
+    .frontier-card {
+        position: static;
+        width: auto !important;
+        height: auto !important;
+        margin-bottom: $spacing-unit * 0.4;
+    }
+
+    .frontier-summary {
+        display: block;
+    }
+
+    .frontier-after {
+        display: block;
+        margin-top: $spacing-unit * 0.15;
+        font-size: 0.85em;
+        color: $grey-color;
+    }
+}

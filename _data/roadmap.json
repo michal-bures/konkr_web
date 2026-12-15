@@ -1,0 +1,379 @@
+{
+  "boards": [
+    {
+      "id": "foreign-realms",
+      "title": "Foreign Realms",
+      "summary": "Publish the islands you build, and find, play and rate islands other players made.",
+      "width": 844,
+      "height": 768,
+      "cards": [
+        {
+          "id": "link-sharing",
+          "title": "Share by link",
+          "summary": "Send anyone a link to your island and see how many players tried it and beat it.",
+          "status": "done",
+          "x": 292,
+          "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "m1-trusted-mapmakers-publish",
+          "title": "Trusted mapmakers publish",
+          "summary": "A first group of mapmakers publish their islands, and you find them in a new Foreign Realms hub.",
+          "status": "pending",
+          "x": 292,
+          "y": 206,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "ruleset-validation",
+          "title": "Witchcraft and Level validation",
+          "summary": "More robust island validation with editor warnings and a flag for maps that break the rules.",
+          "status": "active",
+          "x": 0,
+          "y": 412,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "m2-everyone-can-publish",
+          "title": "Everyone publishes",
+          "summary": "Any player can publish an island after my review, and the Mapmaker's Archipelago moves into its makers' realms.",
+          "status": "pending",
+          "x": 292,
+          "y": 412,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "connect-discord",
+          "title": "Connect Discord",
+          "summary": "Connect your Discord account, and Discord tells you when someone replies about your published island.",
+          "status": "pending",
+          "x": 584,
+          "y": 412,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "m3-discovery",
+          "title": "Discovery tools",
+          "summary": "Shelves, scouts and an island of the week help you find islands that suit how you play.",
+          "status": "pending",
+          "x": 292,
+          "y": 618,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        }
+      ],
+      "lines": [
+        {
+          "from": "m1-trusted-mapmakers-publish",
+          "to": "connect-discord",
+          "path": "M552 326.9 L714 384 L714 412"
+        },
+        {
+          "from": "link-sharing",
+          "to": "m1-trusted-mapmakers-publish",
+          "path": "M422 150 L422 178 L422 206"
+        },
+        {
+          "from": "m1-trusted-mapmakers-publish",
+          "to": "m2-everyone-can-publish",
+          "path": "M422 356 L422 384 L422 412"
+        },
+        {
+          "from": "m2-everyone-can-publish",
+          "to": "m3-discovery",
+          "path": "M422 562 L422 590 L422 618"
+        },
+        {
+          "from": "m1-trusted-mapmakers-publish",
+          "to": "ruleset-validation",
+          "path": "M292 326.9 L130 384 L130 412"
+        }
+      ]
+    },
+    {
+      "id": "map-editor",
+      "title": "Map editor",
+      "summary": "Better tools for building your own islands, on any device.",
+      "width": 552,
+      "height": 150,
+      "cards": [
+        {
+          "id": "level-color-themes",
+          "title": "Island color themes",
+          "summary": "Mapmakers give an island its own colors, and you decide whether you see them.",
+          "status": "done",
+          "x": 0,
+          "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "map-editor-phones",
+          "title": "The editor on phones",
+          "summary": "Build and paint islands on your phone, with tools along the bottom of the screen.",
+          "status": "done",
+          "x": 292,
+          "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        }
+      ],
+      "lines": []
+    },
+    {
+      "id": "around-the-realm",
+      "title": "Around the Realm",
+      "summary": "Everything else I'm working on: new features, fixes and the tools behind them.",
+      "width": 844,
+      "height": 1386,
+      "cards": [
+        {
+          "id": "loyal-units",
+          "title": "Loyal units",
+          "summary": "Any unit can be loyal, not only the hero, which gives mapmakers loyal garrisons and militias to build with.",
+          "status": "active",
+          "x": 0,
+          "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "public-roadmap",
+          "title": "The Frontier",
+          "summary": "This page: what I'm working on, what's done, and where to talk about it on Discord.",
+          "status": "active",
+          "x": 292,
+          "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "news-emails",
+          "title": "News by email",
+          "summary": "If you sign up, I email you a short update now and then about new expeditions and features.",
+          "status": "pending",
+          "x": 584,
+          "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "custom-skins",
+          "title": "Custom skins",
+          "summary": "Import a skin of your own pictures for the units, towns and castles on the map.",
+          "status": "done",
+          "x": 0,
+          "y": 206,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "discord-regulars",
+          "title": "Regulars on Discord",
+          "summary": "Everyone who chats on the Konkr Discord often gets the Regulars role and their own group in the member list.",
+          "status": "done",
+          "x": 292,
+          "y": 206,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "fancy-graphics",
+          "title": "Fancy graphics",
+          "summary": "Light effects that make the board feel alive and stay out of the way of the game.",
+          "status": "done",
+          "x": 584,
+          "y": 206,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "ghosts-mode",
+          "title": "Ghosts",
+          "summary": "A Halloween rule mode: graves pay back a little gold, but break one open and ghosts drift out through your walls.",
+          "status": "done",
+          "x": 0,
+          "y": 412,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "halloween-visuals",
+          "title": "Hallow Night",
+          "summary": "A dark, cozy Halloween look: a violet night, warm lamplight, bats and bandits in costume.",
+          "status": "done",
+          "x": 292,
+          "y": 412,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "hidpi",
+          "title": "Sharp on every screen",
+          "summary": "The game draws at your screen's full resolution, so phones, retina laptops and 4K monitors show a crisp map.",
+          "status": "done",
+          "x": 584,
+          "y": 412,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "history-chart",
+          "title": "Power chart in replays",
+          "summary": "A chart of every faction's land over the whole game, which you click to jump the replay there.",
+          "status": "done",
+          "x": 0,
+          "y": 618,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "level-intro",
+          "title": "Level intro",
+          "summary": "An island tells you what's special about it when you open it, and you can still pick the AI difficulty on turn 1.",
+          "status": "done",
+          "x": 292,
+          "y": 618,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "mobile-replay-import",
+          "title": "Open replays on phones",
+          "summary": "Import file... in My Realm opens a replay or map file on a phone or tablet, without drag and drop.",
+          "status": "done",
+          "x": 584,
+          "y": 618,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "my-realm",
+          "title": "My Realm",
+          "summary": "One place for the islands you build, the games you played and your realm's identity.",
+          "status": "done",
+          "x": 0,
+          "y": 824,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "oddities",
+          "title": "Gimmicks",
+          "summary": "The weirder rules and pieces stay for mapmakers, and an island tells you when it uses them.",
+          "status": "done",
+          "x": 292,
+          "y": 824,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "phone-replay-ui",
+          "title": "Replay controls on phones",
+          "summary": "On a phone you pause the rivals' turns, scrub a replay on its timeline and open the power chart.",
+          "status": "done",
+          "x": 584,
+          "y": 824,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "phone-ui",
+          "title": "Made for phones",
+          "summary": "Phones get a layout of their own, with a tab bar and a drawer that rises from the bottom.",
+          "status": "done",
+          "x": 0,
+          "y": 1030,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "positronic-patch",
+          "title": "A tester's ideas",
+          "summary": "Ten ideas from one tester: resting units you can see, right-click actions on phones and smoother play controls.",
+          "status": "done",
+          "x": 292,
+          "y": 1030,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "replay-ui-overhaul",
+          "title": "A new replay viewer",
+          "summary": "One replay viewer for desktop and phones, with a timeline that jumps to any turn.",
+          "status": "done",
+          "x": 584,
+          "y": 1030,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "sandbox-games",
+          "title": "Sandbox games",
+          "summary": "Edit the board, rewind as much as you like or continue from a replay, in games that don't count for medals.",
+          "status": "done",
+          "x": 0,
+          "y": 1236,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "ui-cleanup",
+          "title": "Less clutter",
+          "summary": "Your suggestions from Discord that tidy up screens and cut misclicks, decided one by one.",
+          "status": "done",
+          "x": 292,
+          "y": 1236,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "ui-design-system",
+          "title": "Readable on every sea",
+          "summary": "Every screen picks its colors and fonts the same way, so text stays readable on every ocean color.",
+          "status": "done",
+          "x": 584,
+          "y": 1236,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        }
+      ],
+      "lines": []
+    }
+  ]
+}
