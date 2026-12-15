@@ -19,7 +19,7 @@ this game aspires to be a love letter to the concept of "easy to learn, hard to 
 **When is the next update coming?** 
  
 Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
-You can [join the discord server]({{ site.discord_link }}) to chat and find out what I'm working on at the moment.
+You can see what I'm working on at the moment on [The Frontier](/frontier/), or [join the discord server]({{ site.discord_link }}) to chat about it.
 
 **Multiplayer when?**
 
@@ -67,13 +67,14 @@ As the game grows, I do eventually plan to support the development and maintenan
 
 **How was the game made?**
 
-The game itself is written in typescript, using version 3 of the [Phaser](//phaser.io) game engine. It uses [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) for rendering.
+The game itself is written in TypeScript, using the [Phaser](//phaser.io) game engine. It uses [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) for rendering.
 It relies heavily on [ImmutableJS](https://immutable-js.com/) for managing the game state, bringing together the benefits of immutability (great for the undo, rewind and replay features) and fast updates
 thanks to structural sharing.
 
 Some favourite tools I use to enable smooth release, deployment, and maintenance of the game are:
 * [Jekyll](https://jekyllrb.com/) for generating most of this static website from markdown (you can [view this website on github](https://github.com/michal-bures/konkr_web))
-* [Netlify](https://www.netlify.com/) for a simple static web hosting
+* [Cloudflare](https://www.cloudflare.com/) for hosting this website and the game
+* [Bun](https://bun.sh/) and [Vite](https://vite.dev/) for building the game, and [Vitest](https://vitest.dev/) for its automated tests
 * [GitHub Actions](https://github.com/features/actions) for automating the release/deployment process
 * [Firebase](https://firebase.google.com/) for implementing authentication and a simple data store 
 * [Sentry.io](https://sentry.io/) for error tracking and analysis
