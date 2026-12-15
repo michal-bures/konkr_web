@@ -65,12 +65,6 @@ $frontier-glow: #f2b632;
         box-shadow: 0 0 0 2px $frontier-glow, 0 0 18px rgba($frontier-glow, 0.75);
     }
 
-    &.is-done {
-        background: $content-background-color-darker;
-        border-color: lighten($background-color, 25%);
-        color: $grey-color-dark;
-    }
-
     &:target {
         outline: 3px dashed $brand-color;
         outline-offset: 3px;

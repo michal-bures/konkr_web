@@ -23,7 +23,7 @@ becomes a list in reading order, and each card names what it comes after instead
       {%- endif %}
       {%- for card in board.cards %}
       <article id="{{ card.id }}" class="frontier-card is-{{ card.status }}" style="left: {{ card.x }}px; top: {{ card.y }}px; width: {{ card.width }}px; height: {{ card.height }}px">
-        <p class="frontier-state">{% case card.status %}{% when 'active' %}Working on it{% when 'pending' %}Planned{% when 'done' %}Done ✓{% endcase %}</p>
+        <p class="frontier-state">{% case card.status %}{% when 'active' %}Working on it{% when 'pending' %}Planned{% endcase %}</p>
         <h3>{{ card.title | escape }}</h3>
         <p class="frontier-summary">{{ card.summary | escape }}</p>
         {%- for line in board.lines %}{% if line.to == card.id %}{% assign before = board.cards | where: "id", line.from | first %}
