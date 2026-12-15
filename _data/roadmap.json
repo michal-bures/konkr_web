@@ -5,7 +5,7 @@
       "title": "Foreign Realms",
       "summary": "Publish the islands you build, and find, play and rate islands other players made.",
       "width": 872,
-      "height": 316,
+      "height": 482,
       "cards": [
         {
           "id": "m1-trusted-mapmakers-publish",
@@ -14,6 +14,21 @@
           "status": "active",
           "x": 0,
           "y": 0,
+          "width": 240,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "level-signals-and-tags",
+          "title": "Island signals and tags",
+          "summary": "Size, length, challenge and tags that tell you what kind of island it is, worked out on existing maps and play data first.",
+          "status": "pending",
+          "partOf": {
+            "id": "m1-trusted-mapmakers-publish",
+            "title": "Trusted mapmakers publish"
+          },
+          "x": 28,
+          "y": 166,
           "width": 240,
           "height": 150,
           "needs": []
@@ -28,7 +43,7 @@
             "title": "Trusted mapmakers publish"
           },
           "x": 28,
-          "y": 166,
+          "y": 332,
           "width": 240,
           "height": 150,
           "needs": []
@@ -75,8 +90,14 @@
         {
           "kind": "part",
           "from": "m1-trusted-mapmakers-publish",
-          "to": "ruleset-validation",
+          "to": "level-signals-and-tags",
           "path": "M14 150 V241 H28"
+        },
+        {
+          "kind": "part",
+          "from": "m1-trusted-mapmakers-publish",
+          "to": "ruleset-validation",
+          "path": "M14 150 V407 H28"
         },
         {
           "kind": "part",
