@@ -124,7 +124,7 @@
       "title": "Around the Realm",
       "summary": "Everything else I'm working on: new features, fixes and the tools behind them.",
       "width": 784,
-      "height": 348,
+      "height": 150,
       "cards": [
         {
           "id": "loyal-units",
@@ -138,22 +138,11 @@
           "needs": []
         },
         {
-          "id": "public-roadmap",
-          "title": "The Frontier",
-          "summary": "This page: what I'm working on, and where to talk about it on Discord.",
-          "status": "active",
-          "x": 272,
-          "y": 0,
-          "width": 240,
-          "height": 150,
-          "needs": []
-        },
-        {
           "id": "news-emails",
           "title": "News by email",
           "summary": "If you sign up, I email you a short update now and then about new expeditions and features.",
           "status": "pending",
-          "x": 544,
+          "x": 272,
           "y": 0,
           "width": 240,
           "height": 150,
@@ -164,8 +153,8 @@
           "title": "Clearer unit tooltips",
           "summary": "A unit's tooltip shows what matters about it, like a rest or a warning, as neat notes stacked above it.",
           "status": "pending",
-          "x": 0,
-          "y": 198,
+          "x": 544,
+          "y": 0,
           "width": 240,
           "height": 150,
           "needs": []
