@@ -91,7 +91,7 @@
       "title": "Around the Realm",
       "summary": "Everything else I'm working on: new features, fixes and the tools behind them.",
       "width": 844,
-      "height": 150,
+      "height": 356,
       "cards": [
         {
           "id": "loyal-units",
@@ -122,6 +122,17 @@
           "status": "pending",
           "x": 584,
           "y": 0,
+          "width": 260,
+          "height": 150,
+          "needs": []
+        },
+        {
+          "id": "stacked-tooltips",
+          "title": "Clearer unit tooltips",
+          "summary": "A unit's tooltip shows what matters about it, like a resting unit or a warning, as neat notes stacked above it, on desktop and phones.",
+          "status": "pending",
+          "x": 0,
+          "y": 206,
           "width": 260,
           "height": 150,
           "needs": []
