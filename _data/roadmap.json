@@ -4,17 +4,33 @@
       "id": "foreign-realms",
       "title": "Foreign Realms",
       "summary": "Publish the islands you build, and find, play and rate islands other players made.",
-      "width": 844,
-      "height": 562,
+      "width": 872,
+      "height": 344,
+      "frames": [
+        {
+          "plan": "m1-trusted-mapmakers-publish",
+          "x": 0,
+          "y": 0,
+          "width": 268,
+          "height": 344
+        },
+        {
+          "plan": "m2-everyone-can-publish",
+          "x": 316,
+          "y": 0,
+          "width": 268,
+          "height": 344
+        }
+      ],
       "cards": [
         {
           "id": "m1-trusted-mapmakers-publish",
           "title": "Trusted mapmakers publish",
           "summary": "A first group of mapmakers publish their islands, and you find them in a new Foreign Realms hub.",
           "status": "pending",
-          "x": 292,
-          "y": 0,
-          "width": 260,
+          "x": 14,
+          "y": 14,
+          "width": 240,
           "height": 150,
           "needs": []
         },
@@ -23,9 +39,13 @@
           "title": "Witchcraft and Level validation",
           "summary": "More robust island validation with editor warnings and a flag for maps that break the rules.",
           "status": "active",
-          "x": 0,
-          "y": 206,
-          "width": 260,
+          "partOf": {
+            "id": "m1-trusted-mapmakers-publish",
+            "title": "Trusted mapmakers publish"
+          },
+          "x": 14,
+          "y": 180,
+          "width": 240,
           "height": 150,
           "needs": []
         },
@@ -34,9 +54,9 @@
           "title": "Everyone publishes",
           "summary": "Any player can publish an island after my review, and the Mapmaker's Archipelago moves into its makers' realms.",
           "status": "pending",
-          "x": 292,
-          "y": 206,
-          "width": 260,
+          "x": 330,
+          "y": 14,
+          "width": 240,
           "height": 150,
           "needs": []
         },
@@ -45,9 +65,13 @@
           "title": "Connect Discord",
           "summary": "Connect your Discord account, and Discord tells you when someone replies about your published island.",
           "status": "pending",
-          "x": 584,
-          "y": 206,
-          "width": 260,
+          "partOf": {
+            "id": "m2-everyone-can-publish",
+            "title": "Everyone publishes"
+          },
+          "x": 330,
+          "y": 180,
+          "width": 240,
           "height": 150,
           "needs": []
         },
@@ -56,9 +80,9 @@
           "title": "Discovery tools",
           "summary": "Shelves, scouts and an island of the week help you find islands that suit how you play.",
           "status": "pending",
-          "x": 292,
-          "y": 412,
-          "width": 260,
+          "x": 632,
+          "y": 14,
+          "width": 240,
           "height": 150,
           "needs": []
         }
@@ -66,23 +90,13 @@
       "lines": [
         {
           "from": "m1-trusted-mapmakers-publish",
-          "to": "connect-discord",
-          "path": "M552 120.9 L714 178 L714 206"
-        },
-        {
-          "from": "m1-trusted-mapmakers-publish",
           "to": "m2-everyone-can-publish",
-          "path": "M422 150 L422 178 L422 206"
+          "path": "M254 89 C292 89 292 89 330 89"
         },
         {
           "from": "m2-everyone-can-publish",
           "to": "m3-discovery",
-          "path": "M422 356 L422 384 L422 412"
-        },
-        {
-          "from": "m1-trusted-mapmakers-publish",
-          "to": "ruleset-validation",
-          "path": "M292 120.9 L130 178 L130 206"
+          "path": "M570 89 C601 89 601 89 632 89"
         }
       ]
     },
@@ -90,8 +104,9 @@
       "id": "around-the-realm",
       "title": "Around the Realm",
       "summary": "Everything else I'm working on: new features, fixes and the tools behind them.",
-      "width": 844,
-      "height": 356,
+      "width": 784,
+      "height": 348,
+      "frames": [],
       "cards": [
         {
           "id": "loyal-units",
@@ -100,18 +115,18 @@
           "status": "active",
           "x": 0,
           "y": 0,
-          "width": 260,
+          "width": 240,
           "height": 150,
           "needs": []
         },
         {
           "id": "public-roadmap",
           "title": "The Frontier",
-          "summary": "This page: what I'm working on, what's done, and where to talk about it on Discord.",
+          "summary": "This page: what I'm working on, and where to talk about it on Discord.",
           "status": "active",
-          "x": 292,
+          "x": 272,
           "y": 0,
-          "width": 260,
+          "width": 240,
           "height": 150,
           "needs": []
         },
@@ -120,20 +135,20 @@
           "title": "News by email",
           "summary": "If you sign up, I email you a short update now and then about new expeditions and features.",
           "status": "pending",
-          "x": 584,
+          "x": 544,
           "y": 0,
-          "width": 260,
+          "width": 240,
           "height": 150,
           "needs": []
         },
         {
           "id": "stacked-tooltips",
           "title": "Clearer unit tooltips",
-          "summary": "A unit's tooltip shows what matters about it, like a resting unit or a warning, as neat notes stacked above it, on desktop and phones.",
+          "summary": "A unit's tooltip shows what matters about it, like a rest or a warning, as neat notes stacked above it.",
           "status": "pending",
           "x": 0,
-          "y": 206,
-          "width": 260,
+          "y": 198,
+          "width": 240,
           "height": 150,
           "needs": []
         }
