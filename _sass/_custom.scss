@@ -46,3 +46,31 @@ img.inline-icon {
     vertical-align: -0.35em;
     margin: 0 0.05em;
 }
+
+// Knights of the Realm page: one card per knight
+.knight-card {
+    background: $content-background-color-darker;
+    border-left: 4px solid $background-color;
+    border-radius: 12px;
+    padding: $spacing-unit * 0.5 $spacing-unit * 0.75;
+    margin-bottom: $spacing-unit;
+
+    h3 {
+        margin-bottom: 0;
+    }
+
+    .knight-motto {
+        font-style: italic;
+        font-size: 1.1em;
+        margin: $spacing-unit * 0.25 0;
+    }
+
+    .knight-meta {
+        color: $grey-color;
+        font-size: 0.85em;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
