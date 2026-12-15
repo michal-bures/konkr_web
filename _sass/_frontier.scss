@@ -1,6 +1,6 @@
-// The Frontier (pages/05-frontier.md): boards of plan cards placed by the roadmap reader, a frame around a plan and
-// its parts, arrows as SVG behind them. Narrower than a board, the cards stack into a list, and the frames and arrows
-// give way to "Part of ..." and "After ..." notes.
+// The Frontier (pages/05-frontier.md): boards of plan cards placed by the roadmap reader, a plan's parts hanging under
+// it like a tree, arrows to what it blocks, all lines as SVG behind the cards. Narrower than a board, the cards stack
+// into a list, and the lines give way to "Part of ..." and "After ..." notes.
 $frontier-list-below: 960px;
 $frontier-glow: #f2b632;
 
@@ -39,14 +39,6 @@ $frontier-glow: #f2b632;
         fill: $background-color;
         stroke: none;
     }
-}
-
-.frontier-frame {
-    position: absolute;
-    box-sizing: border-box;
-    border-radius: 18px;
-    background: $content-background-color-darker;
-    border: 2px dashed lighten($background-color, 30%);
 }
 
 .frontier-card {
@@ -123,8 +115,7 @@ $frontier-glow: #f2b632;
         height: auto !important;
     }
 
-    .frontier-lines,
-    .frontier-frame {
+    .frontier-lines {
         display: none;
     }
 

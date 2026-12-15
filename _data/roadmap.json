@@ -5,31 +5,15 @@
       "title": "Foreign Realms",
       "summary": "Publish the islands you build, and find, play and rate islands other players made.",
       "width": 872,
-      "height": 344,
-      "frames": [
-        {
-          "plan": "m1-trusted-mapmakers-publish",
-          "x": 0,
-          "y": 0,
-          "width": 268,
-          "height": 344
-        },
-        {
-          "plan": "m2-everyone-can-publish",
-          "x": 316,
-          "y": 0,
-          "width": 268,
-          "height": 344
-        }
-      ],
+      "height": 316,
       "cards": [
         {
           "id": "m1-trusted-mapmakers-publish",
           "title": "Trusted mapmakers publish",
           "summary": "A first group of mapmakers publish their islands, and you find them in a new Foreign Realms hub.",
           "status": "pending",
-          "x": 14,
-          "y": 14,
+          "x": 0,
+          "y": 0,
           "width": 240,
           "height": 150,
           "needs": []
@@ -43,8 +27,8 @@
             "id": "m1-trusted-mapmakers-publish",
             "title": "Trusted mapmakers publish"
           },
-          "x": 14,
-          "y": 180,
+          "x": 28,
+          "y": 166,
           "width": 240,
           "height": 150,
           "needs": []
@@ -54,8 +38,8 @@
           "title": "Everyone publishes",
           "summary": "Any player can publish an island after my review, and the Mapmaker's Archipelago moves into its makers' realms.",
           "status": "pending",
-          "x": 330,
-          "y": 14,
+          "x": 316,
+          "y": 0,
           "width": 240,
           "height": 150,
           "needs": []
@@ -69,8 +53,8 @@
             "id": "m2-everyone-can-publish",
             "title": "Everyone publishes"
           },
-          "x": 330,
-          "y": 180,
+          "x": 344,
+          "y": 166,
           "width": 240,
           "height": 150,
           "needs": []
@@ -81,7 +65,7 @@
           "summary": "Shelves, scouts and an island of the week help you find islands that suit how you play.",
           "status": "pending",
           "x": 632,
-          "y": 14,
+          "y": 0,
           "width": 240,
           "height": 150,
           "needs": []
@@ -89,14 +73,28 @@
       ],
       "lines": [
         {
+          "kind": "part",
           "from": "m1-trusted-mapmakers-publish",
-          "to": "m2-everyone-can-publish",
-          "path": "M254 89 C292 89 292 89 330 89"
+          "to": "ruleset-validation",
+          "path": "M14 150 V241 H28"
         },
         {
+          "kind": "part",
+          "from": "m2-everyone-can-publish",
+          "to": "connect-discord",
+          "path": "M330 150 V241 H344"
+        },
+        {
+          "kind": "depends",
+          "from": "m1-trusted-mapmakers-publish",
+          "to": "m2-everyone-can-publish",
+          "path": "M240 75 C278 75 278 75 316 75"
+        },
+        {
+          "kind": "depends",
           "from": "m2-everyone-can-publish",
           "to": "m3-discovery",
-          "path": "M570 89 C601 89 601 89 632 89"
+          "path": "M556 75 C594 75 594 75 632 75"
         }
       ]
     },
@@ -106,7 +104,6 @@
       "summary": "Everything else I'm working on: new features, fixes and the tools behind them.",
       "width": 784,
       "height": 348,
-      "frames": [],
       "cards": [
         {
           "id": "loyal-units",

@@ -1,7 +1,7 @@
 {%- comment -%}
 The Frontier's boards, from _data/roadmap.json (written by konkr_hq's `bun run roadmap` from konkr_design's plans).
-Cards sit where the reader laid them out: a plan's parts stacked under it in a frame, and an arrow from each plan to the
-ones it blocks, one SVG per board. On narrow screens the board becomes a list in reading order, and each card names
+Cards sit where the reader laid them out: a plan's parts hang under it like a tree, and an arrow runs from each plan to
+the ones it blocks, all lines in one SVG per board. On narrow screens the board becomes a list in reading order, and each card names
 what it's part of and what it comes after instead.
 {%- endcomment -%}
 {%- for board in site.data.roadmap.boards %}
@@ -10,9 +10,6 @@ what it's part of and what it comes after instead.
   <p class="frontier-board-summary">{{ board.summary | escape }}</p>
   <div class="frontier-scroll">
     <div class="frontier-board" style="width: {{ board.width }}px; height: {{ board.height }}px">
-      {%- for frame in board.frames %}
-      <div class="frontier-frame" style="left: {{ frame.x }}px; top: {{ frame.y }}px; width: {{ frame.width }}px; height: {{ frame.height }}px"></div>
-      {%- endfor %}
       {%- if board.lines.size > 0 %}
       <svg class="frontier-lines" width="{{ board.width }}" height="{{ board.height }}" viewBox="0 0 {{ board.width }} {{ board.height }}" aria-hidden="true">
         <defs>
@@ -21,7 +18,11 @@ what it's part of and what it comes after instead.
           </marker>
         </defs>
         {%- for line in board.lines %}
+        {%- if line.kind == 'part' %}
+        <path class="frontier-part-line" d="{{ line.path }}"/>
+        {%- else %}
         <path d="{{ line.path }}" marker-end="url(#frontier-arrow-{{ board.id }})"/>
+        {%- endif %}
         {%- endfor %}
       </svg>
       {%- endif %}
@@ -33,7 +34,7 @@ what it's part of and what it comes after instead.
         {%- if card.partOf %}
         <p class="frontier-after">Part of <a href="#{{ card.partOf.id }}">{{ card.partOf.title | escape }}</a></p>
         {%- endif %}
-        {%- for line in board.lines %}{% if line.to == card.id %}{% assign before = board.cards | where: "id", line.from | first %}
+        {%- for line in board.lines %}{% if line.to == card.id and line.kind == 'depends' %}{% assign before = board.cards | where: "id", line.from | first %}
         <p class="frontier-after">After <a href="#{{ before.id }}">{{ before.title | escape }}</a></p>
         {%- endif %}{% endfor %}
         {%- for need in card.needs %}
