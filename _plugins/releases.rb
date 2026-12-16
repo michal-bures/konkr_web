@@ -1,4 +1,4 @@
-# Lists the game builds still hosted under _site/releases/ for the Older versions page, as site.data['releases']:
+# Lists the game builds still hosted under _site/releases/ for the Older versions page (/releases/), as site.data['releases']:
 # newest first, each with its release date from the changelog (nil when the changelog has no heading for it).
 # Builds older than profile_release in _config.yml are marked legacy: they predate the player profile, so on
 # www.konkr.io they start without the player's progress and settings.

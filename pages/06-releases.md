@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Older versions
-permalink: /versions/
+permalink: /releases/
 nav: false
 seo_priority: 0.1
 seo_frequency: weekly
