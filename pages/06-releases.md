@@ -9,7 +9,7 @@ seo_frequency: weekly
 
 <style>
   .timeline-section { position: relative; margin: 0.8em 0 2em; padding-left: 30px; }
-  .timeline-section::before { content: ''; position: absolute; top: 12px; bottom: 16px; left: 10px; width: 2px; background: #9bbccc; }
+  .timeline-section::before { content: ''; position: absolute; top: 12px; bottom: 16px; left: 9px; width: 2px; background: #9bbccc; }
   .timeline-section.legacy::before { background: #cbbf9f; }
   .timeline { margin: 0; padding: 0; list-style: none; }
   .timeline li { position: relative; margin: 2px 0; }
@@ -47,7 +47,7 @@ Want to see how Konkr used to play? These are the earlier versions I still keep 
   {% assign current = false %}{% if release.version == recent.first.version %}{% assign current = true %}{% endif %}
   <li class="build{% if current %} current{% endif %}">
     <a href="{% if current %}/{% else %}/releases/{{ release.version }}/{% endif %}" title="{% if current %}The current version{% else %}Play v{{ release.version }}{% endif %}">v{{ release.version }}</a>
-    <span class="date">{% if current %}current, {% endif %}{{ release.month }} {{ release.day }}{% if release.date %} · <time class="relative-date" datetime="{{ release.date }}">{{ release.date | date: "%B %-d, %Y" }}</time>{% endif %}</span>
+    <span class="date">{% if current %}current, {% endif %}{% if release.date %}released <time class="relative-date" datetime="{{ release.date }}">{{ release.date | date: "%B %-d, %Y" }}</time>{% endif %}</span>
   </li>
 {% endfor %}
 </ul>
@@ -68,7 +68,7 @@ Want to see how Konkr used to play? These are the earlier versions I still keep 
 {% for release in year.items %}
   <li class="build">
     <a href="/releases/{{ release.version }}/" title="Play v{{ release.version }}">v{{ release.version }}</a>
-    <span class="date">{{ release.month }} {{ release.day }}{% if release.date %} · <time class="relative-date" datetime="{{ release.date }}">{{ release.date | date: "%B %-d, %Y" }}</time>{% endif %}</span>
+    <span class="date">{% if release.date %}released <time class="relative-date" datetime="{{ release.date }}">{{ release.date | date: "%B %-d, %Y" }}</time>{% endif %}</span>
   </li>
 {% endfor %}
 </ul>

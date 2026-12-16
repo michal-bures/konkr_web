@@ -21,8 +21,6 @@ module Releases
           'version' => version.to_s,
           'date' => date&.iso8601,
           'year' => date&.year,
-          'month' => date&.strftime('%b'),
-          'day' => date&.day,
           'legacy' => version < profile_release
         }
       end
