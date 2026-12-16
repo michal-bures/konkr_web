@@ -22,6 +22,7 @@ seo_frequency: weekly
   .timeline .build a { font-weight: bold; text-decoration: none; }
   .timeline .build a:hover { text-decoration: underline; }
   .timeline .date { margin-left: 8px; font-size: 14px; color: #676766; }
+  .timeline .date time { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   .timeline .current::before { background: #27ae60; width: 14px; height: 14px; margin-top: -7px; left: -27px; }
   .timeline .current a { color: #1e8449; }
   .timeline.legacy .build::before { background: #a08055; }
