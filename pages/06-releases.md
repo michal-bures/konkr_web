@@ -36,6 +36,7 @@ seo_frequency: weekly
 
 Want to see how Konkr used to play? These are the earlier versions I still keep online. What changed in each one is in the [changelog](/changelog/).
 
+{% assign this_year = site.time | date: "%Y" %}
 {% assign recent = site.data.releases | where: "legacy", false %}
 {% assign legacy = site.data.releases | where: "legacy", true %}
 
@@ -49,7 +50,8 @@ Want to see how Konkr used to play? These are the earlier versions I still keep 
 {% assign years = recent | group_by: "year" %}
 {% for year in years %}
 <ul class="timeline">
-  <li class="year"><span>{{ year.name }}</span></li>
+  {% capture year_name %}{{ year.name }}{% endcapture %}
+  {% if year_name != this_year %}<li class="year"><span>{{ year.name }}</span></li>{% endif %}
 {% for release in year.items %}
   {% assign current = false %}{% if release.version == recent.first.version %}{% assign current = true %}{% endif %}
   <li class="build{% if current %} current{% endif %}">
@@ -71,7 +73,8 @@ Want to see how Konkr used to play? These are the earlier versions I still keep 
 {% assign years = legacy | group_by: "year" %}
 {% for year in years %}
 <ul class="timeline legacy">
-  <li class="year"><span>{{ year.name }}</span></li>
+  {% capture year_name %}{{ year.name }}{% endcapture %}
+  {% if year_name != this_year %}<li class="year"><span>{{ year.name }}</span></li>{% endif %}
 {% for release in year.items %}
   <li class="build">
     <a href="/releases/{{ release.version }}/" title="Play v{{ release.version }}">v{{ release.version }}</a>
