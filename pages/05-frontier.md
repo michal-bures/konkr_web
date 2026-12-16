@@ -36,7 +36,7 @@ Beyond the projects above, these are my main priorities for the longer run. None
     <p>New terrain and objects, more varied victory goals and more eye candy.</p>
   </li>
   <li class="horizon-step">
-    <h3>A new campaign</h3>
+    <h3>New expeditions</h3>
     <p>Brand new core expeditions that follow the Tutorial and introduce all the new features at just the right pace.</p>
   </li>
 </ol>
