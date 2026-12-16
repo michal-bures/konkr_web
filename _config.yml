@@ -38,6 +38,8 @@ exclude:
   - releases/
 keep_files:
   - releases
+# The first release with the player profile: the Older versions page warns about builds before it (_plugins/releases.rb)
+profile_release: 2.38.0
 defaults:
   - values:
       sitemap:         false

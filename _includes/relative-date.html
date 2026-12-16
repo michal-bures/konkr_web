@@ -1,13 +1,21 @@
 <script>
-  // "today", "yesterday" or "N days ago" for a date: the level statistics show when their data was exported with it,
-  // and <time class="relative-date"> elements (the roadmap's last update) turn into it, their full date as a tooltip.
+  // "today", "yesterday" or "N days ago" for a date: <time class="relative-date"> elements (the release dates on
+  // /releases/, the roadmap's last update) turn into it, their full date as a tooltip, while they're less than 30 days
+  // old; older ones keep the full date. The level statistics call getRelativeDate for when their data was exported.
   // A date without a time is that day in the reader's own calendar, not midnight UTC
-  function getRelativeDate(isoDate) {
+  function parseDate(isoDate) {
     const dateOnly = /^\d{4}-\d{2}-\d{2}$/.exec(isoDate)
-    const date = dateOnly ? new Date(isoDate + 'T00:00:00') : new Date(isoDate)
-    const now = new Date()
-    if (now.toDateString() === date.toDateString()) return 'today'
-    const days = Math.floor((now - date) / (1000 * 60 * 60 * 24))
+    return dateOnly ? new Date(isoDate + 'T00:00:00') : new Date(isoDate)
+  }
+
+  function getDaysAgo(date) {
+    return Math.floor((new Date() - date) / (1000 * 60 * 60 * 24))
+  }
+
+  function getRelativeDate(isoDate) {
+    const date = parseDate(isoDate)
+    if (new Date().toDateString() === date.toDateString()) return 'today'
+    const days = getDaysAgo(date)
     if (days <= 1) return 'yesterday'
     return `${days} days ago`
   }
@@ -15,6 +23,7 @@
   window.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('time.relative-date').forEach(function (time) {
       const iso = time.getAttribute('datetime')
+      if (getDaysAgo(parseDate(iso)) >= 30) return
       time.title = time.textContent
       time.textContent = getRelativeDate(iso)
     })

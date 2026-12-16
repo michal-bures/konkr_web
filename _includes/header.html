@@ -20,7 +20,7 @@
                     <div class="trigger">
                         <a class="page-link play-link" href="/"><b>Play the game</b></a>
                         {% for page in site.pages %}
-                        {% if page.title %}
+                        {% if page.title and page.nav != false %}
                         <a class="page-link" href="{{ page.url | prepend: site.baseurl }}">{% if page.short_title %}{{ page.short_title }}{% else %}{{ page.title }}{% endif %}</a>
                         {% endif %}
                         {% endfor %}

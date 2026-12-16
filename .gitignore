@@ -1,5 +1,7 @@
 _site/*
 !_site/releases
+# the Older versions page (pages/06-releases.md), built by Jekyll
+_site/releases/index.html
 .sass-cache
 .idea
 .bundle
