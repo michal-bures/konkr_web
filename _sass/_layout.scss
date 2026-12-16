@@ -552,8 +552,10 @@ $footer-text: #ffffff;
     }
 }
 
-// a date shown as "today" or "3 days ago", its full date in a tooltip (_includes/relative-date.html)
-time.relative-date {
+// a date shown as "today" or "3 days ago", its full date in a tooltip (_includes/relative-date.html); dates 30 days
+// old or more keep their full date and get no tooltip
+time.relative-date[title] {
     text-decoration: underline dotted;
+    text-underline-offset: 3px;
     cursor: help;
 }
