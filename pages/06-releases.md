@@ -21,7 +21,7 @@ seo_frequency: weekly
   .timeline .build a { font-weight: bold; text-decoration: none; }
   .timeline .build a:hover { text-decoration: underline; }
   .timeline .date { margin-left: 8px; font-size: 14px; color: #676766; }
-  .timeline .date time { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+  .timeline .date time[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   .timeline .current::before { background: #27ae60; width: 14px; height: 14px; margin-top: -7px; left: -27px; }
   .timeline .current a { color: #1e8449; }
   .timeline .latest::before { background: #e67e22; }
@@ -34,7 +34,9 @@ seo_frequency: weekly
   .versions-warning strong { color: #c0392b; }
 </style>
 
-Want to see how Konkr used to play? These are the earlier versions I still keep online. What changed in each one is in the [changelog](/changelog/).
+List of all currently published versions of Konkr.
+You can play at the dev/latest version to test latest changes before they release (and give me feedback in the discord #dev-build channel!)
+You can play older version to compare what changed (see also the [changelog](/changelog/)) or test which version broke something for you.
 
 {% assign this_year = site.time | date: "%Y" %}
 {% assign recent = site.data.releases | where: "legacy", false %}
