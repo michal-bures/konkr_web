@@ -38,6 +38,17 @@ other priorities that seem more appealing at the moment.
 
 ---
 
+**The game runs slowly on my device. What can I do?**
+{: .faq-question}
+
+Try switching Graphics to Fast in the settings first: it trades the fancy effects for smoother play.
+
+If it's still slow, two things help me find out why:
+- Open [konkr.io/?perf=report](/?perf=report). The game runs a short benchmark and sends me a report about your device, your browser and how the game runs there.
+- If it got slower after an update, play the [older versions](/releases/) to find exactly which one brought the slowdown, and let me know on [Discord]({{ site.discord_link }}).
+
+---
+
 **Is it open source? Can I contribute?**
 {: .faq-question}
 
