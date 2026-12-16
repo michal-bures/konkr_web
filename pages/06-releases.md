@@ -39,7 +39,7 @@ seo_frequency: weekly
 
 List of all currently published versions of Konkr.
 
-- **Try the [dev/latest](/releases/dev/latest/) version** to test the latest changes before they're released, and give me feedback in the **#dev-build** channel on [Discord]({{ site.discord_link }})!
+- **Try the [dev/latest](/releases/dev/latest/) version** to test the latest changes before they're released, and give me feedback in the [**#dev-build**](https://discord.com/channels/809676281775390770/1559276137115549859) channel on [Discord]({{ site.discord_link }})!
 - **Try an older version** to compare what changed (see also the [changelog](/changelog/)), or to test which version broke something for you.
 
 {% assign this_year = site.time | date: "%Y" %}
