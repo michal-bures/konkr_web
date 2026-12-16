@@ -9,10 +9,11 @@ seo_frequency: weekly
 
 <style>
   /* the timeline in the board lines' brown, like the roadmap's On the Horizon; the current version in the game's
-     default shield green, dev/latest in the link maroon, the builds before the player profile faded */
+     default shield green, dev/latest in the link maroon, the builds before the player profile faded: the rim color
+     mixed onto the plate, opaque, so the dots cover the line */
   .timeline-section { position: relative; margin: 0.8em 0 2em; padding-left: 30px; }
   .timeline-section::before { content: ''; position: absolute; top: 12px; bottom: 16px; left: 9px; width: 2px; background: var(--line); }
-  .timeline-section.legacy::before { background: rgba(161, 135, 102, 0.4); }
+  .timeline-section.legacy::before { background: #d3beaa; }
   .timeline { margin: 0; padding: 0; list-style: none; }
   .timeline li { position: relative; margin: 2px 0; }
   .timeline .year { margin: 14px 0 8px -30px; }
@@ -29,7 +30,7 @@ seo_frequency: weekly
   .timeline .current .badge { margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: #2c7a3a; color: #fff;
     font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 2px; }
   .timeline .latest::before { background: var(--accent); }
-  .timeline.legacy .build::before { background: rgba(161, 135, 102, 0.6); }
+  .timeline.legacy .build::before { background: #c2ac93; }
   .timeline.legacy .build a { color: var(--text-muted); }
   .timeline.legacy .year span { background: #98653f; }
   .versions-warning { border: 2px solid var(--accent); border-radius: 8px; padding: 0.8em 1em; margin: 1.5em 0 1em;
