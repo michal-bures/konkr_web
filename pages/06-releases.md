@@ -22,8 +22,11 @@ seo_frequency: weekly
   .timeline .build a:hover { text-decoration: underline; }
   .timeline .date { margin-left: 8px; font-size: 14px; color: #676766; }
   .timeline .date time[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
-  .timeline .current::before { background: #27ae60; width: 14px; height: 14px; margin-top: -7px; left: -27px; }
-  .timeline .current a { color: #1e8449; }
+  .timeline .current::before { background: #27ae60; width: 14px; height: 14px; margin-top: -7px; left: -19px; }
+  .timeline .current { width: fit-content; margin: 8px 0 8px -8px; padding: 6px 12px 6px 8px; border-radius: 6px; background: rgba(39, 174, 96, 0.12); }
+  .timeline .current a { color: #1e8449; font-size: 20px; }
+  .timeline .current .badge { margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: #27ae60; color: #fff;
+    font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 2px; }
   .timeline .latest::before { background: #e67e22; }
   .timeline .latest a { color: #d35400; }
   .timeline.legacy .build::before { background: #a08055; }
@@ -59,7 +62,8 @@ List of all currently published versions of Konkr.
   {% assign current = false %}{% if release.version == recent.first.version %}{% assign current = true %}{% endif %}
   <li class="build{% if current %} current{% endif %}">
     <a href="{% if current %}/{% else %}/releases/{{ release.version }}/{% endif %}" title="{% if current %}The current version{% else %}Play v{{ release.version }}{% endif %}">v{{ release.version }}</a>
-    <span class="date">{% if current %}current, {% endif %}{% if release.date %}released <time class="relative-date" datetime="{{ release.date }}">{{ release.date | date: "%B %-d, %Y" }}</time>{% endif %}</span>
+    {% if current %}<span class="badge">current version</span>{% endif %}
+    <span class="date">{% if release.date %}released <time class="relative-date" datetime="{{ release.date }}">{{ release.date | date: "%B %-d, %Y" }}</time>{% endif %}</span>
   </li>
 {% endfor %}
 </ul>
