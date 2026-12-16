@@ -32,6 +32,7 @@ seo_frequency: weekly
   .timeline.legacy .build::before { background: #a08055; }
   .timeline.legacy .build a { color: #7a5b2e; }
   .timeline.legacy .year span { background: #8e6e53; }
+  .versions-intro { font-size: 14px; color: #676766; }
   .versions-warning { border: 3px solid #c0392b; border-radius: 6px; padding: 0.8em 1em; margin: 1.5em 0 1em;
     background: rgba(192, 57, 43, 0.08); }
   .versions-warning strong { color: #c0392b; }
@@ -39,8 +40,9 @@ seo_frequency: weekly
 
 List of all currently published versions of Konkr.
 
-- **Try the [dev/latest](/releases/dev/latest/) version** to test the latest changes before they're released, and give me feedback in the [**#dev-build**](https://discord.com/channels/809676281775390770/1559276137115549859) channel on [Discord]({{ site.discord_link }})!
-- **Try an older version** to compare what changed (see also the [changelog](/changelog/)), or to test which version broke something for you.
+- Try the [dev/latest](/releases/dev/latest/) version to test the latest changes before they're released, and give me feedback in the [#dev-build](https://discord.com/channels/809676281775390770/1559276137115549859) channel on [Discord]({{ site.discord_link }})!
+- Try an older version to compare what changed (see also the [changelog](/changelog/)), or to test which version broke something for you.
+{: .versions-intro}
 
 {% assign this_year = site.time | date: "%Y" %}
 {% assign recent = site.data.releases | where: "legacy", false %}
