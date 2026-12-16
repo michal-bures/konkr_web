@@ -1,0 +1,22 @@
+<script>
+  // "today", "yesterday" or "N days ago" for a date: the level statistics show when their data was exported with it,
+  // and <time class="relative-date"> elements (the roadmap's last update) turn into it, their full date as a tooltip.
+  // A date without a time is that day in the reader's own calendar, not midnight UTC
+  function getRelativeDate(isoDate) {
+    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.exec(isoDate)
+    const date = dateOnly ? new Date(isoDate + 'T00:00:00') : new Date(isoDate)
+    const now = new Date()
+    if (now.toDateString() === date.toDateString()) return 'today'
+    const days = Math.floor((now - date) / (1000 * 60 * 60 * 24))
+    if (days <= 1) return 'yesterday'
+    return `${days} days ago`
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('time.relative-date').forEach(function (time) {
+      const iso = time.getAttribute('datetime')
+      time.title = time.textContent
+      time.textContent = getRelativeDate(iso)
+    })
+  })
+</script>

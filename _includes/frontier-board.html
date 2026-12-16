@@ -1,12 +1,13 @@
 {%- comment -%}
-The Frontier's boards, from _data/roadmap.json (written by konkr_hq's `bun run roadmap` from konkr_design's plans).
+The roadmap's boards, from _data/roadmap.json (written by konkr_hq's `bun run roadmap` from konkr_design's plans).
 Cards sit where the reader laid them out: a plan's parts hang under it like a tree, and an arrow runs from each plan to
 the ones it blocks, all lines in one SVG per board. On narrow screens the board becomes a list in reading order, and each card names
 what it's part of and what it comes after instead.
 {%- endcomment -%}
 {%- for board in site.data.roadmap.boards %}
 <section class="frontier-section" id="{{ board.id }}">
-  <h2>{{ board.title | escape }}</h2>
+  <h3 class="frontier-lane-label">{{ board.title | escape }}</h3>
+  <div class="frontier-lane-body">
   <p class="frontier-board-summary">{{ board.summary | escape }}</p>
   <div class="frontier-scroll">
     <div class="frontier-board" style="width: {{ board.width }}px; height: {{ board.height }}px">
@@ -28,7 +29,7 @@ what it's part of and what it comes after instead.
       {%- endif %}
       {%- for card in board.cards %}
       <article id="{{ card.id }}" class="frontier-card is-{{ card.status }}" style="left: {{ card.x }}px; top: {{ card.y }}px; width: {{ card.width }}px; height: {{ card.height }}px">
-        <p class="frontier-state">{% case card.status %}{% when 'active' %}Working on it{% when 'pending' %}Planned{% endcase %}</p>
+        <p class="frontier-state">{% case card.status %}{% when 'active' %}Working on{% when 'pending' %}Planned{% endcase %}</p>
         <h3>{{ card.title | escape }}</h3>
         <p class="frontier-summary">{{ card.summary | escape }}</p>
         {%- if card.partOf %}
@@ -46,6 +47,7 @@ what it's part of and what it comes after instead.
       </article>
       {%- endfor %}
     </div>
+  </div>
   </div>
 </section>
 {%- endfor %}

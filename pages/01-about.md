@@ -13,73 +13,72 @@ Konkr is a turn-based strategy game by <a href='mailto:mike@konkr.io' target='_b
 Inspired by the brilliant simplicity of <a href='https://www.windowsgames.co.uk/slay.html' target='_blank'>Sean O'Connor's "Slay"</a>,
 this game aspires to be a love letter to the concept of "easy to learn, hard to master". It's designed to be as simple, fast and intuitive to play
  as possible, but still provide a deeply strategic, almost chess-like experience, where every decision matters.
+More about where it's headed is in the [FAQ](/faq/).
 
-## FAQ
+## Built together
+{: #community}
 
-**When is the next update coming?** 
- 
-Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
-You can see what I'm working on at the moment on [The Frontier](/frontier/), or [join the discord server]({{ site.discord_link }}) to chat about it.
+I write the code, but a lot of Konkr's best ideas came from its community. 
+That's why the rest of the page belongs to them. My heartfelt thanks to:
 
-**Multiplayer when?**
+<div class="members">
 
-Some kind of local or peer-to-peer multiplayer might be a thing in the not so far future, perhaps even a co-op campaign.
+<div class="member">
+<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<div class="member-body" markdown="1">
 
-An online multiplayer against random players is not something I consider worth pursuing at the moment. I used to play [kdice.com](https://www.kdice.com/)
-a lot back in the day, and it taught me that once you have multiple strangers around the table in a game like this, 
-the game mechanics become largely irrelevant, and it just becomes a fairly toxic game of risk. All about politics, silent aliances, social dynamics and backstabbing.
-Which can be pretty engaging too I guess, but I don't think I want to deal with that, plus there's already enough games like this. If you still think that's a shame,
-also consider how fun would it be to:
-- play this game without rewinds
-- wait for 5 other people to make their moves after every turn 
-- have two rivals team up on you because they are friends in real life
-- have everyone rage quit on you the moment you start winning
+### PositronicBranez
 
-Etc... You can tell I'm not a huge fan of the idea of competitive konkr multiplayer 🙂. Maybe at some point, but there's a lot of 
-other priorities that seem more appealing at the moment.
+<p class="member-motto">"I mean <i>exceptio probat regulam in casibus non exceptis</i> and all that, but my point was..."</p>
 
-**Is it open source? Can I contribute?**
+PositronicBranez joined the community in 2023 and shaped Konkr more than any other player. You can thank him for some cornerstone Konkr features,
+such as the existence of swamp tiles, and a lot of smart features for experts, like the recent muster mode and stationing.
+I sleep better at night knowing that should I ever make a terrible design decision, he will be there to calmly and thoroughly
+explain the error of my ways to me.
 
-The game itself is currently not open source. What *is* open source:
-- [this website](https://github.com/michal-bures/konkr_web)
-- [the source file for AI chatter messages](https://github.com/michal-bures/konkr_data/blob/master/ai-chatter/default.md) - I welcome any contributions to this!
+</div>
+</div>
 
-Reach out to me if you'd like to contribute to the game! I would especially welcome any help from:
- - a sound designer
- - an artist, especially one with experience in UI design
- - a writer, to help me flesh out the AI chatter and overall lore and story of the game 
+<div class="member">
+<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<div class="member-body" markdown="1">
 
-But keep in mind this is not currently a for-profit project, so I can't offer any compensation for your time.
+### adamjarm
 
-**Will it always remain free? How can I support the game?**
+<p class="member-motto" id="adamjarm-motto">"The game is like a painting me and my friends create together."</p>
+<script>
+  (function () {
+    var now = new Date(), month = now.getMonth() + 1, day = now.getDate()
+    var motto =
+      month === 2 && day >= 7 && day <= 14 ? 'The map needs love … Its like art, somme things require speciffic touches' :
+      month === 10 && day >= 15 ? 'Yes, always end you message with towerfall' :
+      month === 12 && day >= 20 && day <= 26 ? 'I hold the society together' :
+      month >= 3 && month <= 8 ? 'Luck comes to those who create.' :
+      null
+    if (motto) document.getElementById('adamjarm-motto').textContent = '"' + motto + '"'
+  })()
+</script>
 
-The currently available features will always remain free on [www.konkr.io](https://www.konkr.io).
+Adamjarm joined in 2023 and since then contributed more high quality custom levels and delightfully obscure Konkr lore than anybody else. You may have already played one of his 17 maps in the Mapmakers Archipelago, others you are about to discover in the Foreign Realms. And some, some you may never earn the right to see ;). You can thank Adamjarm for his contributions by [following his Instagram](https://www.instagram.com/adamjarm/).
 
-At the moment, you can contribute by:
- - sending me a nice feedback message - that counts for more than you think!
- - spreading awareness about the game (tell your friends!)
- - donating on [itch.io](https://embair.itch.io/konkr)
+</div>
+</div>
 
-I want to avoid ads or any of the predatory monetization practices that have become an unfortunate standard in the industry. 
-As the game grows, I do eventually plan to support the development and maintenance of the game in two ways:
-- via a paid Steam release and/or mobile app
-- by locking some extra features or game modes behind a paid expansion pack
+<div class="member">
+<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<div class="member-body" markdown="1">
 
-**How was the game made?**
+### Tridwoxi
 
-The game itself is written in TypeScript, using the [Phaser](//phaser.io) game engine. It uses [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) for rendering.
-It relies heavily on [ImmutableJS](https://immutable-js.com/) for managing the game state, bringing together the benefits of immutability (great for the undo, rewind and replay features) and fast updates
-thanks to structural sharing.
+<p class="member-motto">"The real Konkr experience is the one you enjoy, and the friends we made along the way."</p>
 
-Some favourite tools I use to enable smooth release, deployment, and maintenance of the game are:
-* [Jekyll](https://jekyllrb.com/) for generating most of this static website from markdown (you can [view this website on github](https://github.com/michal-bures/konkr_web))
-* [Cloudflare](https://www.cloudflare.com/) for hosting this website and the game
-* [Bun](https://bun.sh/) and [Vite](https://vite.dev/) for building the game, and [Vitest](https://vitest.dev/) for its automated tests
-* [GitHub Actions](https://github.com/features/actions) for automating the release/deployment process
-* [Firebase](https://firebase.google.com/) for implementing authentication and a simple data store 
-* [Sentry.io](https://sentry.io/) for error tracking and analysis
-* [Browser stack](https://www.browserstack.com/) for easy testing across a range of browsers and devices 
+Tridwoxi joined the community in 2025 and became its most active member with particular interest in Konkr's UX and AI.
+You can thank him for countless bugs getting fixed before you got to notice them and many great improvement ideas.
 
-Feel free to contact me on <a href="mailto:{{ site.email }}">{{ site.email }}</a> if you'd like to learn more!
+</div>
+</div>
 
+</div>
 
+…and many more on the [Discord server]({{ site.discord_link }}){: .external}. Come say hi, the next great idea might be yours!
+{: .members-more}

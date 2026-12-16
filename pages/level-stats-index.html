@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Level Statistics
+short_title: Level Stats
 description: Level Statistics
 permalink: /level-stats-index/
 seo_priority: 0.1
@@ -15,7 +16,7 @@ seo_frequency: monthly
     #subtitle {
         margin-top: 0;
         font-size: 14px;
-        color: #74a7c0
+        color: var(--text-muted)
     }
 
     table {
@@ -24,11 +25,11 @@ seo_frequency: monthly
     th {
         text-align: left;
         padding: 0.5em;
-        border-bottom: 1px solid #74a7c0;
+        border-bottom: 1px solid rgba(161, 135, 102, 0.5);
 
     }
     tr:hover {
-        background-color: #d8f3ff;
+        background-color: var(--card-strong);
     }
     td {
         padding: 0.5em;
@@ -42,6 +43,7 @@ seo_frequency: monthly
 
 </table>
 
+{% include relative-date.html %}
 <script>
 
     const DOM = {
@@ -103,14 +105,4 @@ seo_frequency: monthly
         return `${value}%`
     }
 
-    function getRelativeDate(isoDate) {
-        const date = new Date(isoDate)
-        const now = new Date()
-        const diff = now - date
-
-        if (now.toDateString() === date.toDateString()) return 'today'
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24))
-        if (days <= 1) return 'yesterday'
-        return `${days} days ago`
-    }
 </script>

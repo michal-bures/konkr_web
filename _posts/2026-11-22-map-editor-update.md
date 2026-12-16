@@ -27,8 +27,8 @@ The new home for _your stuff_ in Konkr!
 
 </div>
 <div class="feature-images">
-<img src="/img/blog/realm-my-realm.png" alt="My Realm"/>
-<img src="/img/blog/realm-coat-of-arms.png" alt="Designing a coat of arms"/>
+{% include painting.html src="/img/blog/realm-my-realm.png" alt="My Realm" %}
+{% include painting.html src="/img/blog/realm-coat-of-arms.png" alt="Designing a coat of arms" %}
 </div>
 </div>
 
@@ -51,7 +51,7 @@ Have fun with it and let me know if you run into any trouble or confusion using 
 but might add some dedicated help pages if needed.
 
 </div>
-<img src="/img/blog/realm-editor.png" alt="The map editor"/>
+{% include painting.html src="/img/blog/realm-editor.png" alt="The map editor" %}
 </div>
 
 <div class="feature-row">
@@ -67,7 +67,7 @@ For now, the place to share your islands with the wider community is still the [
 An in-game community island browser is the obvious next step, stay tuned for that!
 
 </div>
-<img src="/img/blog/realm-sharing.png" alt="Sharing an island"/>
+{% include painting.html src="/img/blog/realm-sharing.png" alt="Sharing an island" %}
 </div>
 
 <div class="feature-row">
@@ -87,7 +87,7 @@ Konkr on phones got a lot of new stuff, including access to these news posts! He
 More upgrades are coming to make the Konkr experience on phones truly equal to the desktop one. No more second-class citizen treatment for phone players!  
 
 </div>
-<img src="/img/blog/realm-phone.jpg" alt="Konkr on a phone"/>
+{% include painting.html src="/img/blog/realm-phone.jpg" alt="Konkr on a phone" %}
 </div>
 
 <div class="feature-row">
@@ -99,7 +99,7 @@ More upgrades are coming to make the Konkr experience on phones truly equal to t
 - You can now freely change the rival AI difficulty until the end of the first turn
 
 </div>
-<img src="/img/blog/realm-intro.png" alt="Level intro"/>
+{% include painting.html src="/img/blog/realm-intro.png" alt="Level intro" %}
 </div>
 
 ### 📬 The Konkr Newsletter
