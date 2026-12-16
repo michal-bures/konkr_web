@@ -14,7 +14,6 @@ seo_frequency: weekly
   .timeline { margin: 0; padding: 0; list-style: none; }
   .timeline li { position: relative; margin: 2px 0; }
   .timeline .year { margin: 14px 0 8px -30px; }
-  .timeline:first-child .year { margin-top: 0; }
   .timeline .year span { position: relative; z-index: 1; padding: 1px 10px; border-radius: 10px; background: #4f7f96;
     color: #fff; font-family: 'Cinzel', serif; font-size: 14px; line-height: 1.4; }
   .timeline .build::before { content: ''; position: absolute; top: 50%; left: -25px; width: 10px; height: 10px;
@@ -25,6 +24,8 @@ seo_frequency: weekly
   .timeline .date time { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   .timeline .current::before { background: #27ae60; width: 14px; height: 14px; margin-top: -7px; left: -27px; }
   .timeline .current a { color: #1e8449; }
+  .timeline .latest::before { background: #e67e22; }
+  .timeline .latest a { color: #d35400; }
   .timeline.legacy .build::before { background: #a08055; }
   .timeline.legacy .build a { color: #7a5b2e; }
   .timeline.legacy .year span { background: #8e6e53; }
@@ -39,6 +40,12 @@ Want to see how Konkr used to play? These are the earlier versions I still keep 
 {% assign legacy = site.data.releases | where: "legacy", true %}
 
 <div class="timeline-section">
+<ul class="timeline">
+  <li class="build latest">
+    <a href="/releases/dev/latest/" title="Play the latest build">latest</a>
+    <span class="date">the next version as I build it: it may be broken, and what it saves may not open in the current version</span>
+  </li>
+</ul>
 {% assign years = recent | group_by: "year" %}
 {% for year in years %}
 <ul class="timeline">
