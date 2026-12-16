@@ -35,8 +35,9 @@ seo_frequency: weekly
 </style>
 
 List of all currently published versions of Konkr.
-You can play at the dev/latest version to test latest changes before they release (and give me feedback in the discord #dev-build channel!)
-You can play older version to compare what changed (see also the [changelog](/changelog/)) or test which version broke something for you.
+
+- **Try the [dev/latest](/releases/dev/latest/) version** to test the latest changes before they're released, and give me feedback in the **#dev-build** channel on [Discord]({{ site.discord_link }})!
+- **Try an older version** to compare what changed (see also the [changelog](/changelog/)), or to test which version broke something for you.
 
 {% assign this_year = site.time | date: "%Y" %}
 {% assign recent = site.data.releases | where: "legacy", false %}
@@ -45,8 +46,8 @@ You can play older version to compare what changed (see also the [changelog](/ch
 <div class="timeline-section">
 <ul class="timeline">
   <li class="build latest">
-    <a href="/releases/dev/latest/" title="Play the latest build">latest</a>
-    <span class="date">the next version as I build it: it may be broken, and what it saves may not open in the current version</span>
+    <a href="/releases/dev/latest/" title="Play the latest build">dev/latest</a>
+    <span class="date">the latest development build of the game as I build it!</span>
   </li>
 </ul>
 {% assign years = recent | group_by: "year" %}
@@ -68,7 +69,7 @@ You can play older version to compare what changed (see also the [changelog](/ch
 ## Before the player profile
 
 <div class="versions-warning">
-  <strong>Play these at your own risk.</strong> They're older than the player profile, so they won't see your progress, settings or islands, and they can't open games and replays saved by newer versions. I don't fix bugs in them anymore, and what you do there may not carry over when you come back.
+  <strong>Play these at your own risk.</strong> They're older than the new player profile, so they won't see your current progress, settings or islands, and they can't open games and replays saved by newer versions. Most of what you do there will not carry over when you come back.
 </div>
 
 <div class="timeline-section legacy">
