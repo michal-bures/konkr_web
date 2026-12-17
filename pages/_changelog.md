@@ -1,6 +1,25 @@
 
 
 ---
+v2.38.9 <small>released 2026-12-17</small>
+- a rival province with several towns now shows a single rival face, positioned on the most central currently visible town
+- double-clicking a province scrolls the map to show all of it
+- minor: picking a happy face in the feedback box now shows a content smile instead of a nervous one
+- minor: the best-win ribbon in the game menu no longer stretches down along the whole list of rules
+- minor: the island card and island details open their menu from a ☰ button again instead of a wrench
+- minor: island menus list their actions in normal case instead of capitals
+- minor: Chronicles no longer lists a sandbox win as an entry of its own next to the island's real win
+- bugfix: switching Graphics between Fast and Fancy no longer moves the map, sometimes off the screen
+- bugfix: opening Rewind again right after a rewind no longer crashes the game
+- bugfix: Restart works again in a Skirmish or custom island game continued after a reload
+- bugfix: map editor ignored clicks where a closed dropdown had been
+- minor bugfix: coins no longer look more pixelated than others after they spin
+- minor bugfix: a small island on a big screen no longer scrolls away after the first move
+- minor bugfix: a province's budget next to its town no longer hides behind the palisade when the province ends just below the town
+- minor bugfix: clicks no longer act on the game while it reloads after an error
+- minor bugfix: level and island links copied while playing an older version now open the current version
+
+---
 v2.38.8 <small>released 2026-12-13</small>
 - if you rewind and then rewind again without making a move, it resumes the previous rewinds instead of costing another life
 - level info on victory screen made more readable and you can download replay directly from the victory screen 
