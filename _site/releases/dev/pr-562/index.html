@@ -5,6 +5,16 @@
     <base href='/releases/dev/pr-562/'>
     <meta charset='UTF-8'>
     <script>
+        // Local builds move from 127.0.0.1 to localhost: localStorage and IndexedDB are per origin, so 127.0.0.1 wouldn't
+        // show the progress and islands made on localhost, and Firebase sign-in accepts only localhost
+        window.konkrMovingToLocalhost = 'pr' === 'local' && window.location.hostname === '127.0.0.1'
+        if (window.konkrMovingToLocalhost) {
+            var localhostUrl = new URL(window.location.href)
+            localhostUrl.hostname = 'localhost'
+            window.location.replace(localhostUrl.href)
+        }
+    </script>
+    <script>
         // ?noLocalStorage and ?noIndexedDB take storage away before anything else runs, as blocked site data and some
         // private modes and embedded frames do (docs/dev/debugging.md). Not in releases. ES5, like the browser check
         (function () {
@@ -74,9 +84,9 @@
             }
         })()
     </script>
-  <script type="module" crossorigin src="./index-CfcZWTND.js"></script>
-  <link rel="modulepreload" crossorigin href="./rolldown-runtime-D-NhOx0T.js">
-  <link rel="modulepreload" crossorigin href="./vendors-StFzxzF4.js">
+  <script type="module" crossorigin src="./index-CbmGcJ93.js"></script>
+  <link rel="modulepreload" crossorigin href="./rolldown-runtime-DFxA88VL.js">
+  <link rel="modulepreload" crossorigin href="./vendors-U2RWgVY_.js">
 </head>
 <body class='center-screen'>
 <div id='footer-placeholder'>
@@ -113,10 +123,10 @@
         }
     })()
     // here rather than in the script below, so the unsupported browser message can use it
-    window.showFatalError = function (message, withoutHelp) {
-        document.getElementById('status').innerHTML = message + (withoutHelp ? '' : "<br/><br/><span class='fatal-error-help'>" +
+    window.showFatalError = function (message) {
+        document.getElementById('status').innerHTML = message + "<br/><br/><span class='fatal-error-help'>" +
             'Your browser: ' + describeBrowser(navigator.userAgent) + '<br/>' +
-            "Still stuck? <a href='https://discord.gg/uAxWkPuP6A' target='_blank'>Ask on Discord</a></span>")
+            "Still stuck? <a href='https://discord.gg/uAxWkPuP6A' target='_blank'>Ask on Discord</a></span>"
         document.getElementById('loader').className = 'hidden'
         document.getElementById('phaser-game').className = 'hidden'
         // it would cover the help line on short screens, and its news don't matter when the game can't start
@@ -143,21 +153,12 @@
         return userAgent.replace(/</g, '&lt;')
     }
 
-    // Local builds only. localStorage and IndexedDB are per origin, so 127.0.0.1 wouldn't show the progress and islands
-    // made on localhost, and Firebase sign-in accepts only localhost
-    window.konkrWrongDevHost = 'pr' === 'local' && window.location.hostname === '127.0.0.1'
-
     if (!window.konkrBrowserSupported) {
         showFatalError("Konkr can't run in this browser.<br/>Please update your browser, or try a recent Chrome, Firefox, Safari or Edge.")
-    } else if (window.konkrWrongDevHost) {
-        var localhostUrl = new URL(window.location.href)
-        localhostUrl.hostname = 'localhost'
-        showFatalError('Dev builds run on localhost, not 127.0.0.1: the two keep separate saved data, and sign-in works only on localhost.' +
-            '<br/><br/>Open <a href="' + localhostUrl.href + '">' + localhostUrl.href + '</a> instead.', true)
     }
 </script>
 <script>
-    const BUILD_NUMBER = '2.38.9-build-50233068388'
+    const BUILD_NUMBER = '2.38.9-build-50324608440'
     const BUILD_LABEL = '#562 localhost-only'
     const SW_ENABLE = true
 
@@ -190,8 +191,8 @@
                          Or don't, I'm not your boss, but proceed with caution.</p>`
     }
 
-    // otherwise the script above shows why the game can't start
-    if (window.konkrBrowserSupported && !window.konkrWrongDevHost) {
+    // otherwise the script above shows why the game can't start, or the page is on its way to localhost
+    if (window.konkrBrowserSupported && !window.konkrMovingToLocalhost) {
         setLoadingStatus('loading game...')
         window.addEventListener('DOMContentLoaded', () => boot())
     }
