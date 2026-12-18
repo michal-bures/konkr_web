@@ -3,6 +3,7 @@ layout: page
 title: Published versions
 permalink: /releases/
 nav: false
+seo_exclude: true
 seo_priority: 0.1
 seo_frequency: weekly
 ---
