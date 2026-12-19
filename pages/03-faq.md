@@ -14,7 +14,7 @@ seo_frequency: monthly
 {: .faq-question}
  
 Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
-[Join the discord server]({{ site.discord_link }}) to see what I'm working on at the moment and chat about it.
+You can see what I'm working on at the moment on the [roadmap](/roadmap/), or [join the discord server]({{ site.discord_link }}) to chat about it.
 
 ---
 
