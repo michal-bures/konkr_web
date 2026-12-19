@@ -73,50 +73,8 @@ seo_frequency: monthly
         line-height: 14px;
         font-size: 18px;
     }
-
-    .loader {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        display: block;
-        margin: 15px auto;
-        position: relative;
-        color: #FFF;
-        left: -100px;
-        box-sizing: border-box;
-        animation: shadowRolling 2s linear infinite;
-    }
-
-    @keyframes shadowRolling {
-        0% {
-            box-shadow: 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
-        }
-        12% {
-            box-shadow: 100px 0 #b89a82, 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
-        }
-        25% {
-            box-shadow: 110px 0 #b89a82, 100px 0 #b89a82, 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
-        }
-        36% {
-            box-shadow: 120px 0 #b89a82, 110px 0 #b89a82, 100px 0 #b89a82, 0px 0 rgba(255, 255, 255, 0);
-        }
-        50% {
-            box-shadow: 130px 0 #b89a82, 120px 0 #b89a82, 110px 0 #b89a82, 100px 0 #b89a82;
-        }
-        62% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 130px 0 #b89a82, 120px 0 #b89a82, 110px 0 #b89a82;
-        }
-        75% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 130px 0 #b89a82, 120px 0 #b89a82;
-        }
-        87% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 130px 0 #b89a82;
-        }
-        100% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0);
-        }
-    }
 </style>
+{% include stats-loader.html %}
 <body>
 <div id="loader" class="splash">
     <span class="loader"></span>
@@ -159,7 +117,7 @@ seo_frequency: monthly
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 
 {% include relative-date.html %}
@@ -251,7 +209,7 @@ seo_frequency: monthly
             const data = await response.json()
             const {generatedAt, levelName, expeditionName, fixedAIDifficulty} = data.metadata
             DOM.title.innerText = levelName
-            DOM.subtitle.innerHTML = `last updated <abbr title='${new Date(generatedAt).toString()}'>${getRelativeDate(generatedAt)}`
+            DOM.subtitle.innerHTML = lastUpdated(generatedAt)
 
 
             const total = data.outcomes.lost + data.outcomes['won-normal'] + data.outcomes['won-hard']

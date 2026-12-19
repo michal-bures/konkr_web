@@ -1,0 +1,187 @@
+---
+layout: default
+title: Expedition Statistics
+nav: false
+description: How many turns the players who won every island of a Konkr expedition took in all, on each difficulty.
+seo_exclude: true
+permalink: /expedition-stats/
+seo_priority: 0.1
+seo_frequency: monthly
+---
+<style>
+    h1 {
+        margin-bottom: 0;
+        line-height: 1
+    }
+
+    .navtext {
+        margin-top: 0;
+        font-size: 14px;
+        color: var(--text-muted)
+    }
+
+    .intro {
+        color: var(--text-muted);
+    }
+
+    .section {
+        border-top: 1px solid rgba(161, 135, 102, 0.5);
+        padding: 8px 8px 0;
+    }
+
+    .section img {
+        vertical-align: middle;
+    }
+
+    .counter {
+        font-weight: bold;
+        font-size: 120%;
+    }
+
+    .chartContainer {
+        position: relative;
+        height: 150px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .splash {
+        display: block;
+        text-align: center;
+        margin-top: 100px;
+        color: var(--text-muted);
+    }
+</style>
+{% include stats-loader.html %}
+
+<div id="loader" class="splash">
+    <span class="loader"></span>
+    loading expedition statistics...
+</div>
+<div id="error" class="splash" style="display: none">
+    Oops! Something went wrong trying to retrieve statistics for this expedition. Please try again later.
+</div>
+<div id="content" style="display: none">
+    <h2 class="navtext"><a href="/level-stats-index/">« Level statistics</a></h2>
+    <h1 id="title"></h1>
+    <h2 id="subtitle" class="navtext"></h2>
+    <p class="intro">How many turns the players who won every island took in all, counting each player's fastest win on each island.</p>
+    <div id="sections"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+{% include relative-date.html %}
+<script>
+    const DIFFICULTIES = [
+        {difficulty: 'hard', icon: 'gold-trophy'},
+        {difficulty: 'normal', icon: 'silver-trophy'},
+    ]
+    const DOM = {
+        modes: {
+            content: document.getElementById('content'),
+            loader: document.getElementById('loader'),
+            error: document.getElementById('error'),
+        },
+        title: document.getElementById('title'),
+        subtitle: document.getElementById('subtitle'),
+        sections: document.getElementById('sections'),
+    }
+
+    main().catch(e => {
+        console.error(e)
+        setMode('error')
+    })
+
+    async function main() {
+        const id = new URLSearchParams(window.location.search).get('id')
+        if (!id) {
+            setMode('error')
+            DOM.modes.error.innerHTML = 'Pick an expedition on <a href="/level-stats-index/">Level Statistics</a>.'
+            return
+        }
+        const response = await fetch(`{{ site.konkr_data_url }}/stats/levels-index.json`)
+        const data = await response.json()
+        const expedition = data.expeditions.find(e => e.id === id)
+        if (!expedition?.completions) {
+            setMode('error')
+            DOM.modes.error.innerText = 'There are no statistics for this expedition yet, come back later!'
+            return
+        }
+        document.title = `${expedition.name} | ${document.title}`
+        DOM.title.innerText = expedition.name
+        DOM.subtitle.innerHTML = lastUpdated(data.metadata.generatedAt)
+        setMode('content')
+        for (const {difficulty, icon} of DIFFICULTIES) {
+            const {players, histogram} = expedition.completions[difficulty]
+            const section = document.createElement('div')
+            section.className = 'section'
+            section.innerHTML = `
+                <div>
+                    <img src="/img/icons/${icon}.png">
+                    <span class="counter">${players.toLocaleString('en-US')}</span> won every island on ${difficulty} difficulty
+                </div>
+                <div class="chartContainer"><canvas></canvas></div>`
+            DOM.sections.append(section)
+            createChart(section.querySelector('canvas'), expedition.completions, histogram)
+        }
+    }
+
+    function setMode(mode) {
+        Object.values(DOM.modes).forEach(m => m.style.display = 'none')
+        DOM.modes[mode].style.display = 'block'
+    }
+
+    function createChart(element, completions, histogram) {
+        const isLast = turns => turns >= completions.maxTurns
+        new Chart(element, {
+            type: 'bar',
+            data: {
+                labels: histogram.map(bar => bar.turns),
+                datasets: [{
+                    data: histogram.map(bar => bar.players || null),
+                    barPercentage: 1,
+                    categoryPercentage: 1,
+                    borderRadius: {topLeft: 2, topRight: 2},
+                    borderSkipped: false,
+                    backgroundColor: '#b89a82',
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: {
+                    legend: {display: false},
+                    tooltip: {
+                        displayColors: false,
+                        callbacks: {
+                            title: ([item]) => {
+                                const turns = Number(item.label)
+                                return isLast(turns) ? `${turns}+ turns` : `${turns}–${turns + completions.barWidth - 1} turns`
+                            },
+                            label: item => `${item.raw} players`,
+                        },
+                    },
+                },
+                scales: {
+                    y: {display: false},
+                    x: {
+                        grid: {display: false},
+                        border: {display: false},
+                        ticks: {
+                            color: '#80604a',
+                            maxRotation: 0,
+                            autoSkip: false,
+                            // the axis labels every fourth bar and the open-ended last one
+                            callback: (value, index) => {
+                                const turns = histogram[index].turns
+                                if (isLast(turns)) return `${turns}+`
+                                return turns % (4 * completions.barWidth) === 0 ? turns : ''
+                            },
+                        },
+                    },
+                },
+            },
+        })
+    }
+</script>
