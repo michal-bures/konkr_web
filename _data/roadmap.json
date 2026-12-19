@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-19",
   "boards": [
     {
       "id": "foreign-realms",
@@ -125,14 +125,25 @@
       "title": "Other",
       "summary": "Everything else I'm working on: new features, fixes and the tools behind them.",
       "width": 784,
-      "height": 150,
+      "height": 348,
       "cards": [
+        {
+          "id": "improving-walls",
+          "title": "Improving walls",
+          "summary": "Castle walls look stronger than town walls, and walls sit on the ground with a soft shadow.",
+          "status": "active",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 150,
+          "needs": []
+        },
         {
           "id": "loyal-units",
           "title": "Loyal units",
           "summary": "Any unit can be loyal, not only the hero, which gives mapmakers loyal garrisons and militias to build with.",
           "status": "active",
-          "x": 0,
+          "x": 272,
           "y": 0,
           "width": 240,
           "height": 150,
@@ -143,7 +154,7 @@
           "title": "News by email",
           "summary": "If you sign up, I email you a short update now and then about new expeditions and features.",
           "status": "pending",
-          "x": 272,
+          "x": 544,
           "y": 0,
           "width": 240,
           "height": 150,
@@ -154,8 +165,8 @@
           "title": "Clearer unit tooltips",
           "summary": "A unit's tooltip shows what matters about it, like a rest or a warning, as neat notes stacked above it.",
           "status": "pending",
-          "x": 544,
-          "y": 0,
+          "x": 0,
+          "y": 198,
           "width": 240,
           "height": 150,
           "needs": []
