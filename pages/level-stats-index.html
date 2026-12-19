@@ -2,7 +2,7 @@
 layout: default
 title: Level Statistics
 short_title: Level Stats
-description: How many players win each Konkr level on each difficulty, how they rate it, and how many turns the players who won every island of an expedition took.
+description: How many players win each Konkr level on each difficulty, and how they rate it.
 permalink: /level-stats-index/
 seo_priority: 0.1
 seo_frequency: monthly
@@ -34,34 +34,6 @@ seo_frequency: monthly
     td {
         padding: 0.5em;
     }
-
-    /* the expedition's totals: a row under its header, which keeps the paper color on hover */
-    tr.completions:hover {
-        background-color: transparent;
-    }
-    .completions td {
-        padding: 0.5em 0.5em 1em;
-    }
-    .completions-intro {
-        margin: 0 0 0.5em;
-        font-size: 14px;
-        color: var(--text-muted);
-    }
-    .completions-difficulty {
-        padding-top: 4px;
-    }
-    .completions-difficulty img {
-        vertical-align: middle;
-    }
-    .counter {
-        font-weight: bold;
-        font-size: 120%;
-    }
-    .chartContainer {
-        position: relative;
-        height: 120px;
-        width: 100%;
-    }
 </style>
 
 <h1>Level statistics</h1>
@@ -70,8 +42,6 @@ seo_frequency: monthly
 <table id="level-stats-table">
 
 </table>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 {% include relative-date.html %}
 <script>
@@ -92,18 +62,15 @@ seo_frequency: monthly
         DOM.subtitle.innerHTML = `last updated <abbr title='${new Date(data.metadata.generatedAt).toString()}'>${getRelativeDate(data.metadata.generatedAt)}`
         const html = createLevelsIndexHtmlReport(data)
         DOM.levelStatsTable.innerHTML = html
-        for (const expedition of data.expeditions) {
-            if (!expedition.completions) continue
-            for (const difficulty of ['hard', 'normal']) {
-                const element = document.getElementById(`completions-${expedition.id}-${difficulty}`)
-                createCompletionsChart(element, expedition.completions, expedition.completions[difficulty].histogram)
-            }
-        }
     }
 
     function createLevelsIndexHtmlReport(levelsIndex) {
         return levelsIndex.expeditions.map(expedition => {
-            const header = createHeaderRow(expedition.name)
+            // only expeditions with completions in the index have a page of their own
+            const title = expedition.completions
+                ? `<a href="/expedition-stats/?id=${expedition.id}">${expedition.name}</a>`
+                : expedition.name
+            const header = createHeaderRow(title)
             const levelRows = expedition.levels.map(level => {
                 const wonHardPct = Math.round((level.outcomes['won-hard'] ?? 0) / level.totalPlayers * 100)
                 const wonNormalPct = Math.round((level.outcomes['won-normal'] ?? 0) / level.totalPlayers * 100)
@@ -119,8 +86,7 @@ seo_frequency: monthly
                 <td>${level.feedbackCount || ''}</td>
             </tr>`
             })
-            const completions = expedition.completions ? [createCompletionsRow(expedition)] : []
-            return [header, ...completions, ...levelRows].join(`\n`)
+            return [header, ...levelRows].join(`\n`)
         }).join(`\n`)
     }
 
@@ -134,77 +100,6 @@ seo_frequency: monthly
              <th><img src="/img/icons/emoji-happy.png" title="% of positive feedback ratings"></th>
              <th title="number of feedback ratings"># of ratings</th>
          </tr>`
-    }
-
-    function createCompletionsRow(expedition) {
-        const difficultyHtml = (difficulty, icon) => {
-            const players = expedition.completions[difficulty].players
-            return `
-                <div class="completions-difficulty">
-                    <img src="/img/icons/${icon}.png">
-                    <span class="counter">${players.toLocaleString('en-US')}</span> won every island on ${difficulty} difficulty
-                </div>
-                <div class="chartContainer"><canvas id="completions-${expedition.id}-${difficulty}"></canvas></div>`
-        }
-        return `
-         <tr class="completions">
-             <td colspan="6">
-                 <p class="completions-intro">How many turns the players who won every island took in all, counting each player's fastest win on each island</p>
-                 ${difficultyHtml('hard', 'gold-trophy')}
-                 ${difficultyHtml('normal', 'silver-trophy')}
-             </td>
-         </tr>`
-    }
-
-    function createCompletionsChart(element, completions, histogram) {
-        const label = turns => turns >= completions.maxTurns
-            ? `${turns}+ turns`
-            : `${turns}–${turns + completions.barWidth - 1} turns`
-        new Chart(element, {
-            type: 'bar',
-            data: {
-                labels: histogram.map(bar => bar.turns),
-                datasets: [{
-                    data: histogram.map(bar => bar.players || null),
-                    barPercentage: 1,
-                    categoryPercentage: 1,
-                    borderRadius: {topLeft: 2, topRight: 2},
-                    borderSkipped: false,
-                    backgroundColor: '#b89a82',
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                animation: false,
-                plugins: {
-                    legend: {display: false},
-                    tooltip: {
-                        displayColors: false,
-                        callbacks: {
-                            title: ([item]) => label(histogram[item.dataIndex].turns),
-                            label: item => `${item.raw} players`,
-                        },
-                    },
-                },
-                scales: {
-                    y: {display: false},
-                    x: {
-                        grid: {display: false},
-                        border: {display: false},
-                        ticks: {
-                            color: '#80604a',
-                            maxRotation: 0,
-                            autoSkip: false,
-                            callback: (value, index) => {
-                                const turns = histogram[index].turns
-                                if (turns >= completions.maxTurns) return `${turns}+`
-                                return turns % 200 === 0 ? turns : ''
-                            },
-                        },
-                    },
-                },
-            },
-        })
     }
 
     function formatPct(value) {
