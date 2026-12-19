@@ -1,1 +1,1 @@
-<span class="painting"><img src="{{ include.src }}" alt="{{ include.alt }}"/></span>
+<span class="painting">{% if include.href %}<a href="{{ include.href }}">{% endif %}<img src="{{ include.src }}" alt="{{ include.alt }}"/>{% if include.href %}</a>{% endif %}</span>

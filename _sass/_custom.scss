@@ -19,11 +19,17 @@ $painting-string-height: 22px;
     flex-shrink: 0;
     margin-top: $painting-string-height;
 
-    > img {
+    > img, > a > img {
         @extend %screenshot;
         display: block;
         max-width: 100%;
         border-radius: 12px;
+    }
+
+    // a painting that links somewhere (painting.html's href): no link underline under the frame
+    > a {
+        display: block;
+        border-bottom: none;
     }
 
     // the string, from the nail down to the frame's top edge
