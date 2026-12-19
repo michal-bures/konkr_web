@@ -1,3 +1,10 @@
 /*
   Content-Security-Policy: frame-ancestors 'self' https://*.kongregate.com https://*.itch.io https://*.itch.zone https://v6p9d9t4.ssl.hwcdn.net https://uploads.ungrounded.net https://www.newgrounds.com https://igre.games https://webgamer.io
   Service-Worker-Allowed: /
+# Fonts and images load from the browser's cache without asking the server first, so the header's font and banner are
+# there on the first paint of every page and don't flicker. Their names carry no version: a changed file needs a new name
+# to reach visitors before these run out. Pages and main.css keep the default, so edits show at once
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
