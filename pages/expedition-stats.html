@@ -147,7 +147,7 @@ seo_frequency: monthly
                         displayColors: false,
                         callbacks: {
                             title: ([item]) => {
-                                const turns = histogram[item.dataIndex].turns
+                                const turns = Number(item.label)
                                 return isLast(turns) ? `${turns}+ turns` : `${turns}–${turns + completions.barWidth - 1} turns`
                             },
                             label: item => `${item.raw} players`,
@@ -163,11 +163,11 @@ seo_frequency: monthly
                             color: '#80604a',
                             maxRotation: 0,
                             autoSkip: false,
-                            // a label every 200 turns, and the open-ended last bar
+                            // the axis labels every fourth bar and the open-ended last one
                             callback: (value, index) => {
                                 const turns = histogram[index].turns
                                 if (isLast(turns)) return `${turns}+`
-                                return turns % 200 === 0 ? turns : ''
+                                return turns % (4 * completions.barWidth) === 0 ? turns : ''
                             },
                         },
                     },

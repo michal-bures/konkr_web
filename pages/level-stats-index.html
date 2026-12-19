@@ -66,9 +66,9 @@ seo_frequency: monthly
 
     function createLevelsIndexHtmlReport(levelsIndex) {
         return levelsIndex.expeditions.map(expedition => {
-            // only expeditions with completions in the index have a page of their own
+            // the expedition page has nothing to show without completions
             const title = expedition.completions
-                ? `<a href="/expedition-stats/?id=${expedition.id}">${expedition.name}</a>`
+                ? `<a href="/expedition-stats/?id=${encodeURIComponent(expedition.id)}">${expedition.name}</a>`
                 : expedition.name
             const header = createHeaderRow(title)
             const levelRows = expedition.levels.map(level => {
