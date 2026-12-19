@@ -1,84 +1,75 @@
 ---
 layout: post
 title:  "Ho Ho Hold the Line!"
-date:   2015-02-12 13:46:40
+date:   2026-12-20 08:00:00
 categories: update
 ---
 
-This year Santa brought you one [very special level](TODO:LINK) and new map editor toys to play with!
+This year Santa brought you one [very special level](/levels/l-salient-night) and some new map editor toys to play with!
 
-## Jingle Hells
+<!-- excerpt-end -->
 
-What goes better together than Christmas and zombie apocalypse? (Just visit the nearest supermarket if you're not seeing it!)
-In the new vortex level, you help Santa deliver presents to everyone while fending off a zombie invasion of the north pole on the side!
+## Salient Night
+
+What goes better together than Christmas and the zombie apocalypse? (If you don't see it, visit a supermarket on December 23rd.)
+
+![Salient Night](/img/blog/salient-night.png)
+
+
+In the new vortex level, you help Santa deliver presents to everyone while fending off a zombie invasion on the side.
 I'm really proud of this one, I hope you will like it! Just don't expect it to be easy!
 
 ## New Toys
 
-The level showcases some, (but not all) new things you get to play with!
+The new level showcases some, (but not all) new things you get to play with.
 
 ### Loyal Units
+
+![Villager, pikeman and knight, each followed by its loyal version](/img/blog/loyal-units.png)
+
 Not just heroes get to be unique now! A loyal villager or pikeman works just like the regular one, except it doesn't
 cost any coins to maintain and never turns bandit, not even when cut off!
 
 ### New modifiers
 
-- **No Economy** - there is no tile income and unit upkeep; the only coins you get are those you loot! On the plus side, since
+- <img class="inline-icon" src="/img/blog/modifier-no-economy.png" alt=""/> **No Economy** - there is no tile income and unit upkeep; the only coins you get are those you loot! On the plus side, since
 your units have no maintenance cost, they also never turn bandits when cut off!
-- **No Recruiting** - disables ability to buy units  
-- **No Castles** - disables ability to buy castles
+- <img class="inline-icon" src="/img/blog/modifier-no-recruiting.png" alt=""/> **No Recruiting** - disables ability to buy units  
+- <img class="inline-icon" src="/img/blog/modifier-no-castles.png" alt=""/> **No Castles** - disables ability to buy castles
 
 These modifiers enable a whole new kind of Konkr levels! I'm eager to find out what are you all going to do with it!
 
 ### Expanded color customization
 
+
+![The new land color picker](/img/blog/land-color-picker.png)
+
 You can now change the base color of the ground as well in a custom theme and the color picker now gives you
-the whole spectrum to chose from, instead of just preset colors.
+the whole spectrum to choose from, instead of just preset colors.
 
 ### Map editor improvements
 
-There's also a few quality of life improvements in the map editor, most notably you can now right-click a tile to paint
-more of whatever is on it (commonly known as the pipette tool).
+There's also a few quality of life improvements in the map editor, most notably you can now right-click a tile to start 
+painting more of whatever is on it (commonly known as the pipette tool).
 
-## A new era for Konkr
+## Building Konkr together
 
-For better for worse, I feel like 2027 will be like no other year we ever lived through. It will definitely be 
+You no doubt noticed the updated design and there's a few more goodies to be found on the website now:
+- [Roadmap](/roadmap/) lists the main things I'm currently working on and current plan. The Frontier section is definitely experimental.
+  I might drop it if it turns out to be tedious to maintain, but I now have a fairly structured process for
+  organizing my work and I realized I could create this public window almost for free, so I'm giving it a shot.
+- [Level Stats](/level-stats-index/) now also have a stats page per expedition showing the distribution of Total turn count across all players that completed it.
+- The [Releases](/releases/) page serves as an index of older still published versions of konkr that you can visit to compare how something worked in the past or investigate which version broke something for you.
 
-## Knights of the Realm
+But most importantly, the [about page](/about/#built-together) now has a large section dedicated to all of you that share my passion for Konkr and help me
+make it better, with special thanks to the three people that I owe the most today. I am looking forward to growing the 
+list in the future! AI might be giving me a lot of superpowers, but I never forget the greatest superpower in the world
+is being surrounded by people that share your passion.
 
-I came to realize and appreciate that by its chess-like nature, the Konkr community attracts smart and thoughtful people, which
-is an incredible blessing for me as the developer. Not many indie devs get the kind of advisors I do! So while I keep 
-referring to Konkr as a solo dev project, today I also want to make sure proper recognition is awarded to those that contributed to make it a better game in a big way.
+## What's next
 
-This is why I present to you, the first three community members awarded the rank of **Knight of the Realm**,
-immortalizing their contribution to the game. 
+For the next week I'll try to disconnect from my Konkr obsession and enjoy the holiday with my loved ones. After that,
+expect more news on **Foreign Realms** (the upcoming community maps section of the game). 
 
-In order of discord server seniority:
+Have lovely, peaceful holidays and see you in 2027. It's probably going to be a year like no other for mankind, and it's *definitely* going to be a year like no other for Konkr.
 
-PositronicBranez
-*"I mean exceptio probat regulam in casibus non exceptis and all that, but my point was..."*
-Recognized for countless brilliant ideas and valuable bug reports, always delivered with an academic-level thoughtfulness, knowledge and attention to detail.
-Known also for his high quality maps and as a voice of peace, calm and reason in the community.
-PositronicBranez joined the community in 2023 and shaped Konkr more than any other player. You can thank him for some cornerstone konkr features,
-such as the existence of swamp tiles, and a lot of smart features for experts, like the recent muster mode and stationing.
-I sleep better at night knowing that should I ever make a terrible design decision, he will be there to calmly and thoroughly
-explain the error of my ways to me.
-
-Adamjarm
-*"The game is like a painting me and my friends create together."*
-Recognized as Master Map Maker, a true artist and the most quotable community member.
-Adamjarm joined in 2023 and since then contributed more high quality custom levels and delightfully obscure Konkr lore than anybody else. You may have already play one of his 17 maps in the Mapmakers Archipelago, others you are about to discover in the Foreign Realms. And some, some you may never earn the right to see ;). You can thank Adamjarm for his contributions by [following his instagram](https://www.instagram.com/adamjarm/).
-
-Tridwoxi
-"*The real Konkr experience is the one you enjoy, and the friends we made along the way.*"
-Recognized as the chief bug hunter, valued advisor and skillful puzzle maps maker.  
-Tridwoxi joined the community in 2025 and became it's most active member with particular interest in Konkr's UX and AI.
-You can thank him for countless bugs getting fixed before you got to notice them and many great improvement ideas.
-
-AI tools have given me some new superpowers in the past months. But now that I'm taking this project more seriously
-than ever, I also have to remind myself that a great community is the ultimate superpower that can turn a game into a true gem.
-
-I look forward to knighting new heroes, but I'll also always remember that the loudest voices aren't the only ones that matter.
-Ultimately, I make this game for the quiet majority of you who simply enjoy it for what it is.
-
-Cheers to making Konkr special together!
