@@ -1,6 +1,23 @@
 
 
 ---
+v2.39.0 <small>released 2026-12-19</small>
+- new Unstable Vortex level "Salient Night": hold every town against the necromancers with Santa and a sack of presents
+- new Christmas Dark theme
+- towns can now stand on neutral land and collect income from the tiles inside their walls
+- with Buy Presents, a present dropped on a neutral town next to you wins it over with the land inside its walls
+- a red mark warns of a zombie about to overrun one of your towns or a town you can't afford to lose, and the defeat screen marks the lost towns that made you lose
+- minor: levels with several special rules show them in the intro as a row of icons
+- the theme settings and the map editor's island theme get a land color picker, and their color pickers now offer a spectrum of colors that suit the map
+- map editor: any unit can now be loyal, so it costs no upkeep and never turns bandit until it merges, and loyal heroes can wear a Santa look
+- map editor: three new gimmicks: No Recruiting stops everyone from buying units, No Castles from building castles, and No Economy takes away all income and upkeep, so units cut off from their towns don't turn bandit
+- map editor: presents can be placed by hand, with a tool from the palette's "+" menu
+- map editor: right-click a tile to pick the tool that paints what's on it, and click the map outside the Paint tab to go back to Paint with what you clicked selected
+- on islands lost when any town falls, the game no longer lets you take a town whose fall would lose you the game
+- zombies can no longer infect heroes
+- minor bugfix: map editor: selecting a rival town no longer hides its emoji
+
+---
 v2.38.9 <small>released 2026-12-17</small>
 - a rival province with several towns now shows a single rival face, positioned on the most central currently visible town
 - double-clicking a province scrolls the map to show all of it
