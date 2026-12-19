@@ -8,33 +8,34 @@ seo_frequency: weekly
 ---
 
 <style>
+  /* the timeline in the board lines' brown, like the roadmap's On the Horizon; the current version in the game's
+     default shield green, dev/latest in the link maroon, the builds before the player profile faded: the rim color
+     mixed onto the plate, opaque, so the dots cover the line */
   .timeline-section { position: relative; margin: 0.8em 0 2em; padding-left: 30px; }
-  .timeline-section::before { content: ''; position: absolute; top: 12px; bottom: 16px; left: 9px; width: 2px; background: #9bbccc; }
-  .timeline-section.legacy::before { background: #cbbf9f; }
+  .timeline-section::before { content: ''; position: absolute; top: 12px; bottom: 16px; left: 9px; width: 2px; background: var(--line); }
+  .timeline-section.legacy::before { background: #d3beaa; }
   .timeline { margin: 0; padding: 0; list-style: none; }
   .timeline li { position: relative; margin: 2px 0; }
   .timeline .year { margin: 14px 0 8px -30px; }
-  .timeline .year span { position: relative; z-index: 1; padding: 1px 10px; border-radius: 10px; background: #4f7f96;
-    color: #fff; font-family: 'Cinzel', serif; font-size: 14px; line-height: 1.4; }
+  .timeline .year span { position: relative; z-index: 1; padding: 1px 10px; border-radius: 10px; background: #68452c;
+    color: #fff; font-family: 'Bona Nova SC', Georgia, serif; font-size: 15px; line-height: 1.4; }
   .timeline .build::before { content: ''; position: absolute; top: 50%; left: -25px; width: 10px; height: 10px;
-    margin-top: -5px; border-radius: 50%; background: #2a7ae2; box-shadow: 0 0 0 2px #eef8fd; }
+    margin-top: -5px; border-radius: 50%; background: var(--line); box-shadow: 0 0 0 2px #f4e3d7; }
   .timeline .build a { font-weight: bold; text-decoration: none; }
   .timeline .build a:hover { text-decoration: underline; }
-  .timeline .date { margin-left: 8px; font-size: 14px; color: #676766; }
-  .timeline .date time[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
-  .timeline .current::before { background: #27ae60; width: 14px; height: 14px; margin-top: -7px; left: -19px; }
-  .timeline .current { width: fit-content; margin: 8px 0 8px -8px; padding: 6px 12px 6px 8px; border-radius: 6px; background: rgba(39, 174, 96, 0.12); }
-  .timeline .current a { color: #1e8449; font-size: 20px; }
-  .timeline .current .badge { margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: #27ae60; color: #fff;
+  .timeline .date { margin-left: 8px; font-size: 14px; color: var(--text-muted); }
+  .timeline .current::before { background: #2c7a3a; width: 14px; height: 14px; margin-top: -7px; left: -19px; }
+  .timeline .current { width: fit-content; margin: 8px 0 8px -8px; padding: 6px 12px 6px 8px; border-radius: 6px; background: rgba(44, 122, 58, 0.1); }
+  .timeline .current a { color: #2c7a3a; font-size: 20px; }
+  .timeline .current .badge { margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: #2c7a3a; color: #fff;
     font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 2px; }
-  .timeline .latest::before { background: #e67e22; }
-  .timeline .latest a { color: #d35400; }
-  .timeline.legacy .build::before { background: #a08055; }
-  .timeline.legacy .build a { color: #7a5b2e; }
-  .timeline.legacy .year span { background: #8e6e53; }
-  .versions-warning { border: 3px solid #c0392b; border-radius: 6px; padding: 0.8em 1em; margin: 1.5em 0 1em;
-    background: rgba(192, 57, 43, 0.08); }
-  .versions-warning strong { color: #c0392b; }
+  .timeline .latest::before { background: var(--accent); }
+  .timeline.legacy .build::before { background: #c2ac93; }
+  .timeline.legacy .build a { color: var(--text-muted); }
+  .timeline.legacy .year span { background: #98653f; }
+  .versions-warning { border: 2px solid var(--accent); border-radius: 8px; padding: 0.8em 1em; margin: 1.5em 0 1em;
+    background: rgba(128, 0, 0, 0.05); }
+  .versions-warning strong { color: var(--accent); }
 </style>
 
 Try the [dev/latest](/releases/dev/latest/) version to test the latest changes before they're released, and give me feedback in the [#dev-build](https://discord.com/channels/809676281775390770/1559276137115549859) channel on [Discord]({{ site.discord_link }})!<br/>

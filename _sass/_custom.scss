@@ -1,3 +1,64 @@
+// Game screenshots in posts: mostly ocean-blue UI, so a wooden frame sets them on the paper, like the page's own:
+// a 2px black outline around the plate's wood, with a dark line inside, and a soft shadow
+%screenshot {
+    // outside in: the black outline, the wood, and a dark inner line around the picture
+    box-sizing: border-box;
+    outline: 2px solid #000;
+    border: 4px solid #ddb684;
+    padding: 1px;
+    background: #000;
+    box-shadow: 0 4px 14px rgba(88, 57, 34, 0.35);
+}
+
+// A screenshot hung on the paper like a painting: a nail above it and a string down to its frame
+$painting-string-height: 22px;
+
+.painting {
+    display: block;
+    position: relative;
+    flex-shrink: 0;
+    margin-top: $painting-string-height;
+
+    > img, > a > img {
+        @extend %screenshot;
+        display: block;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    // a painting that links somewhere (painting.html's href): no link underline under the frame
+    > a {
+        display: block;
+        border-bottom: none;
+    }
+
+    // the string, from the nail down to the frame's top edge
+    &::before {
+        content: '';
+        position: absolute;
+        left: 30%;
+        right: 30%;
+        bottom: 100%;
+        height: $painting-string-height + 2px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24 L50 4 L100 24' fill='none' stroke='%23583922' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;
+        background-size: 100% 100%;
+    }
+
+    // the nail: the one in the corners of the game's plate (ui/box/inner-plate), at 2x
+    &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 100%;
+        width: 12px;
+        height: 12px;
+        margin: 0 0 $painting-string-height - 8px -6px;
+        background: url(/img/nail.png) no-repeat;
+        background-size: 100% 100%;
+        image-rendering: pixelated;
+    }
+}
+
 // Two-column post section: text on the left, image on the right (stacks on phones)
 .feature-row {
     display: flex;
@@ -11,7 +72,7 @@
     }
 
     // native width, capped at 40% of the row (never stretched)
-    > img {
+    > img, > .painting {
         max-width: 40%;
         flex-shrink: 0;
         border-radius: 12px;
@@ -25,16 +86,21 @@
         flex-direction: column;
         gap: $spacing-unit * 0.5;
 
-        > img {
+        > img, > .painting {
             max-width: 100%;
             border-radius: 12px;
         }
     }
 
+    // the image column reaches past the content area onto the ocean, as far as the space beside the page allows
+    > img, > .painting, > .feature-images {
+        margin-right: calc(-1 * clamp(0px, (100vw - #{$content-width}) / 2 - 24px, 120px));
+    }
+
     @include media-query($on-palm) {
         flex-direction: column;
 
-        > img, > .feature-images {
+        > img, > .painting, > .feature-images {
             max-width: 100%;
         }
     }
@@ -45,4 +111,61 @@ img.inline-icon {
     height: 1.4em;
     vertical-align: -0.35em;
     margin: 0 0.05em;
+}
+
+// The community members on the About page: their coat of arms beside their card, separators between them
+.member-shield {
+    width: 96px;
+    flex-shrink: 0;
+}
+
+.member-body {
+    min-width: 0;
+
+    h3 {
+        margin-bottom: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.member-motto {
+    font-style: italic;
+    margin: $spacing-unit * 0.25 0 $spacing-unit * 0.5;
+}
+
+// "…and many more": the list's last entry, under the same separator
+.members-more {
+    border-top: 1px solid rgba(#a18766, 0.5);
+    padding-top: $spacing-unit * 0.75;
+}
+
+.member {
+    display: flex;
+    gap: $spacing-unit;
+    align-items: flex-start;
+    padding: $spacing-unit * 0.75 0;
+
+    & + .member {
+        border-top: 1px solid rgba(#a18766, 0.5);
+    }
+
+    @include media-query($on-palm) {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+// A FAQ question: a full sentence, so bold body text rather than a heading, under a separator
+.faq-question {
+    font-size: 1.15em;
+    margin-top: $spacing-unit * 0.75;
+    margin-bottom: $spacing-unit * 0.25;
+}
+
+// the FAQ's closing line, under the last separator like a question
+.faq-more {
+    margin-top: $spacing-unit * 0.75;
 }

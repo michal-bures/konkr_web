@@ -77,6 +77,7 @@
 }
 
 .site-title {
+    font-family: $logo-font-family;
     font-size: 45px;
     line-height: 56px;
     margin-bottom: 0;
@@ -84,13 +85,13 @@
     &,
     &:hover,
     &:visited {
-        color: $text-color;
+        color: $header-text-color;
         text-decoration: none;
     }
 }
 
 .site-title-muted {
-    color: rgba($text-color, .6);
+    color: rgba($header-text-color, .6);
     font-size: 70%;
 }
 
@@ -102,17 +103,32 @@
     }
 
     .page-link {
-        color: $text-color;
+        color: $header-text-color;
         line-height: $base-line-height;
+        text-decoration: none;
 
-        // Gaps between nav items, but not on the first one
+        &:hover {
+            text-decoration: underline;
+        }
+
+        // the game's UI font
+        font-family: 'Jost', Helvetica, Arial, sans-serif;
+        font-weight: 400;
+        font-size: 17px;
+
+        // a small dot between nav items, but not before the first one
         &:not(:nth-child(2)):before {
-            margin-left: 8px;
-            margin-right: 8px;
-            content: "|";
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            margin: 0 11px 0 9px;
+            vertical-align: 0.15em;
+            border-radius: 50%;
+            background: rgba($header-text-color, 0.55);
 
             @include media-query($on-palm) {
-                content: "";
+                display: none;
             }
         }
     }
@@ -123,9 +139,11 @@
 
     @include media-query($on-palm) {
         position: absolute;
+        // above the content, which stacks its plate in a layer of its own
+        z-index: 10;
         top: 30px;
         right: 15px;
-        border: 2px solid $text-color;
+        border: 2px solid $header-text-color;
         border-radius: 12px;
         text-align: right;
         background-color: #f48359;
@@ -170,29 +188,33 @@
     }
 }
 
+// the game's wooden dialog button (konkr2 src/assets/atlas/ui/box/dialog-button*.png), sliced like its BoxTexture
 .wooden-button {
     height: 50px;
-    line-height: 50px;
+    line-height: 18px;
+    // like the game's `engraved` captions (TURN, UNDO): Jost Regular, upper case
     font-size: 24px;
-    font-family: $title-font-family;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
     text-align: center;
     display: block;
-    color: $text-color;
-    border-radius: 12px;
-    border: 2px solid black;
-    background: rgb(211,162,99);
-    background: linear-gradient(0deg,  #98653f 0%, #d3a263 10%, #ddb684 90%, #e9cfaf 100%);
+    border: 16px solid transparent;
+    border-image: url(/img/wooden-button.png) 16 fill / 16px stretch;
+    image-rendering: pixelated;
+    // the caption is engraved into the wood: paper text over a light edge
+    text-shadow: 0 1px 0 #e1c198;
 
     &:active {
-        margin-top: 2px;
-        background: linear-gradient(180deg,  #98653f 0%, #ddb684 10%, #d3a263 90%);
+        border-image-source: url(/img/wooden-button-down.png);
+        padding-top: 2px;
     }
 
     &,
     &:active,
     &:visited,
     &:hover {
-        color: $text-color;
+        color: #583922;
         text-decoration: none;
     }
 }
@@ -338,11 +360,44 @@ div#konkr_loading_placeholder {
     > li {
         margin-top: 20px;
         margin-bottom: 20px;
-        > p {
-            margin-left: 25px;
-        }
 
+        > hr {
+            margin-bottom: $spacing-unit * 0.75;
+        }
     }
+}
+
+// a news item: its title with the date at the end of the line, then the excerpt
+.post-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: $spacing-unit * 0.5;
+    margin-bottom: $spacing-unit * 0.25;
+
+    .post-meta {
+        white-space: nowrap;
+    }
+}
+
+.post-item-title {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0;
+
+    a {
+        color: $text-color;
+        text-decoration: none;
+
+        &:hover {
+            color: $brand-color;
+        }
+    }
+}
+
+.post-item-more {
+    font-size: $small-font-size;
 }
 
 .post-meta {
@@ -354,8 +409,7 @@ div#konkr_loading_placeholder {
     display: block;
 
     font-size: 16px;
-    font-weight: bold;
-    font-family: Helvetica;
+    font-weight: 600;
 }
 
 
@@ -368,8 +422,8 @@ div#konkr_loading_placeholder {
 }
 
 .post-title {
-    letter-spacing: -1px;
-    line-height: 1;
+    font-family: $title-font-family;
+    line-height: 1.1;
     font-size: 36px;
 
     @include media-query($on-laptop) {
@@ -380,12 +434,13 @@ div#konkr_loading_placeholder {
 .post-content {
     margin-bottom: $spacing-unit;
 
+    // Bona Nova SC's small caps read smaller than their size, so the steps are wide
     h2 {
-        font-size: 22px;
+        font-size: 28px;
     }
 
     h3 {
-        font-size: 20px;
+        font-size: 21px;
     }
 
     h4 {
@@ -420,4 +475,87 @@ body.framed {
 
 .framed .page-content .wrapper {
     background: none
+}
+
+// Paper: the game's inner plate (konkr2 src/assets/atlas/ui/box/inner-plate.png) at 2x, sliced like its BoxTexture,
+// lies on the paper under the content
+$plate-inset: 8px;
+// the inner plate's rim: one pixel of its art, drawn at 2x
+$plate-rim: 2px;
+$plate-rim-color: #a18766;
+$plate-padding: $plate-inset + 20px + $spacing-unit * 0.5;
+
+.page-content .wrapper {
+    position: relative;
+    z-index: 0;
+    // the wood rim of the game's plate (ui/box/plate) around the inner plate
+    background-color: #ddb684;
+    // and its 2px black outline, down both sides of the page and under the header
+    box-shadow: inset 2px 0 0 #000, inset -2px 0 0 #000, inset 0 2px 0 #000;
+    // the plate's inset, its rim and the content's usual spacing inside it
+    padding: $plate-padding;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: $plate-inset;
+        z-index: -1;
+        // the pixel art at 2x, so its rim and nails read
+        border: 20px solid transparent;
+        border-image: url(/img/inner-plate.png) 10 fill / 20px stretch;
+        image-rendering: pixelated;
+        pointer-events: none;
+    }
+
+    // separators run from rim to rim, in the rim's color
+    hr {
+        border: 0;
+        border-top: 1px solid rgba($plate-rim-color, 0.5);
+        margin-left: -($plate-padding - $plate-inset - $plate-rim);
+        margin-right: -($plate-padding - $plate-inset - $plate-rim);
+    }
+}
+
+// the page's black side outline runs up the header banner too
+.site-header .wrapper {
+    box-shadow: inset 2px 0 0 #000, inset -2px 0 0 #000;
+}
+
+// the footer: the game's darkest wood, the engraved edge of its wooden buttons (konkr2 fixedColors.ts engravedShadow),
+// under the plate's lighter wood, outlined down both sides like the rest of the page
+$footer-color: #68452c;
+$footer-text: #ffffff;
+
+.site-footer {
+    .wrapper {
+        padding: $spacing-unit * 0.75 $plate-padding $spacing-unit;
+        background-color: $footer-color;
+        box-shadow: inset 2px 0 0 #000, inset -2px 0 0 #000, inset 0 2px 0 #000;
+    }
+
+    .footer-col-wrapper,
+    .footer-heading {
+        color: $footer-text;
+    }
+
+    .icon > svg path {
+        fill: $footer-text;
+    }
+
+    a {
+        color: $footer-text;
+        text-decoration-color: rgba($footer-text, 0.5);
+
+        &:hover {
+            text-decoration-color: $footer-text;
+        }
+    }
+}
+
+// a date shown as "today" or "3 days ago", its full date in a tooltip (_includes/relative-date.html); dates 30 days
+// old or more keep their full date and get no tooltip
+time.relative-date[title] {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    cursor: help;
 }

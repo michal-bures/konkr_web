@@ -33,6 +33,11 @@
 /my-realm/*                          /                        200
 /editor                              /                        200
 /quickload                           /                        200
+# the help lives in the game now
+/how-to-play                         /                        301
+/how-to-play/                        /                        301
+/knights                             /about/#community       301
+/knights/                            /about/#community       301
 # Netlify only, the Cloudflare deploy drops these two lines (.github/workflows/deploy-cloudflare.yml): Cloudflare serves
 # privacy.html at /privacy on its own, and 404.html at paths without a file
 /privacy                             /privacy.html            200

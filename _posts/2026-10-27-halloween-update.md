@@ -21,7 +21,7 @@ Here's a quick summary of what just landed in the game!
 - You can turn the seasonal theme on and off from the title screen or in the options menu
 
 </div>
-<img src="/img/blog/halloween-1.png" alt="Halloween vibes"/>
+{% include painting.html src="/img/blog/halloween-1.png" alt="Halloween vibes" %}
 </div>
 
 <div class="feature-row">
@@ -37,7 +37,7 @@ Here's a quick summary of what just landed in the game!
 - Rival faces are shown on the power bar while the AI plays
 
 </div>
-<img src="/img/blog/halloween-2.png" alt="New look"/>
+{% include painting.html src="/img/blog/halloween-2.png" alt="New look" %}
 </div>
 
 <div class="feature-row">
@@ -50,7 +50,7 @@ Here's a quick summary of what just landed in the game!
 - Province income label shows a warning when your province is about to go bankrupt
 
 </div>
-<img src="/img/blog/halloween-3.png" alt="Easier to play"/>
+{% include painting.html src="/img/blog/halloween-3.png" alt="Easier to play" %}
 </div>
 
 ### 📦 Sharing
