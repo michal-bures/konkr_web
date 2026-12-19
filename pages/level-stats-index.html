@@ -59,7 +59,7 @@ seo_frequency: monthly
         const response = await fetch(`{{ site.konkr_data_url }}/stats/levels-index.json`)
         const data = await response.json()
         console.log('DATA', data)
-        DOM.subtitle.innerHTML = `last updated <abbr title='${new Date(data.metadata.generatedAt).toString()}'>${getRelativeDate(data.metadata.generatedAt)}`
+        DOM.subtitle.innerHTML = lastUpdated(data.metadata.generatedAt)
         const html = createLevelsIndexHtmlReport(data)
         DOM.levelStatsTable.innerHTML = html
     }

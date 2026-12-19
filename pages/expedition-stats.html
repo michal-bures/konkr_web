@@ -52,8 +52,12 @@ seo_frequency: monthly
         color: var(--text-muted);
     }
 </style>
+{% include stats-loader.html %}
 
-<div id="loader" class="splash">loading expedition statistics...</div>
+<div id="loader" class="splash">
+    <span class="loader"></span>
+    loading expedition statistics...
+</div>
 <div id="error" class="splash" style="display: none">
     Oops! Something went wrong trying to retrieve statistics for this expedition. Please try again later.
 </div>
@@ -65,7 +69,7 @@ seo_frequency: monthly
     <div id="sections"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 
 {% include relative-date.html %}
 <script>
@@ -91,6 +95,11 @@ seo_frequency: monthly
 
     async function main() {
         const id = new URLSearchParams(window.location.search).get('id')
+        if (!id) {
+            setMode('error')
+            DOM.modes.error.innerHTML = 'Pick an expedition on <a href="/level-stats-index/">Level Statistics</a>.'
+            return
+        }
         const response = await fetch(`{{ site.konkr_data_url }}/stats/levels-index.json`)
         const data = await response.json()
         const expedition = data.expeditions.find(e => e.id === id)
@@ -101,7 +110,7 @@ seo_frequency: monthly
         }
         document.title = `${expedition.name} | ${document.title}`
         DOM.title.innerText = expedition.name
-        DOM.subtitle.innerHTML = `last updated <abbr title='${new Date(data.metadata.generatedAt).toString()}'>${getRelativeDate(data.metadata.generatedAt)}`
+        DOM.subtitle.innerHTML = lastUpdated(data.metadata.generatedAt)
         setMode('content')
         for (const {difficulty, icon} of DIFFICULTIES) {
             const {players, histogram} = expedition.completions[difficulty]
