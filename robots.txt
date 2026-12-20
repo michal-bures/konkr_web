@@ -1,3 +1,8 @@
 User-agent: *
+# the home page loads the current release's scripts and icons, so Google may fetch those to render it
+Allow: /releases/*/assets/
+Allow: /releases/*/icons/
 Disallow: /releases/
 Disallow: /inspector/
+
+Sitemap: https://www.konkr.io/sitemap.xml

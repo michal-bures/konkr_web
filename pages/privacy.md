@@ -1,6 +1,6 @@
 ---
 layout: page
-description:
+description: What data Konkr collects, why, and how to delete it.
 permalink: /privacy
 seo_priority: 0
 seo_frequency: monthly
