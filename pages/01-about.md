@@ -31,7 +31,7 @@ That's why the rest of the page belongs to them. My heartfelt thanks to:
 
 <p class="member-motto">"I mean <i>exceptio probat regulam in casibus non exceptis</i> and all that, but my point was..."</p>
 
-PositronicBranez joined the community in 2023 and shaped Konkr more than any other player. You can thank him for some cornerstone Konkr features,
+PositronicBranez joined the community in 2022 and shaped Konkr more than any other player. You can thank him for some cornerstone Konkr features,
 such as the existence of swamp tiles, and a lot of smart features for experts, like the recent muster mode and stationing.
 I sleep better at night knowing that should I ever make a terrible design decision, he will be there to calmly and thoroughly
 explain the error of my ways to me.
@@ -40,7 +40,7 @@ explain the error of my ways to me.
 </div>
 
 <div class="member">
-<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<img class="member-shield" src="/img/community/adamjarm-shield.svg" alt=""/>
 <div class="member-body" markdown="1">
 
 ### adamjarm
@@ -65,7 +65,7 @@ Adamjarm joined in 2023 and since then contributed more high quality custom leve
 </div>
 
 <div class="member">
-<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<img class="member-shield" src="/img/community/tridwoxi-shield.svg" alt=""/>
 <div class="member-body" markdown="1">
 
 ### Tridwoxi
