@@ -1,6 +1,13 @@
 
 
 ---
+v2.39.1 <small>released 2026-12-20</small>
+- bugfix: holding a present now marks the towns you can give it to, and every empty tile you can drop it on
+- bugfix: the AI no longer offers to surrender to a player whose land is mostly secret paths, swamps or forests
+- bugfix: towns now take their new size right away after receiving or being won over with a present
+- bugfix: turning the seasonal theme off now also stops presents from appearing in new Conquest games
+
+---
 v2.39.0 <small>released 2026-12-19</small>
 - new Unstable Vortex level "Salient Night": hold every town against the necromancers with Santa and a sack of presents
 - new Christmas Dark theme
