@@ -16,7 +16,7 @@ seo_frequency: monthly
     .navtext {
         margin-top: 0;
         font-size: 14px;
-        color: #74a7c0
+        color: var(--text-muted)
     }
 
     .chartContainer {
@@ -31,7 +31,7 @@ seo_frequency: monthly
     }
 
     .section {
-        border-top: 1px solid #8cb0c2;
+        border-top: 1px solid rgba(161, 135, 102, 0.5);
         padding: 8px 8px 0px;
         margin-bottom: 0;
     }
@@ -41,7 +41,7 @@ seo_frequency: monthly
     }
 
     .section.clickable:not(.selected):hover {
-        background-color: #d8f3ff;
+        background-color: var(--card-strong);
     }
 
     .section .chartContainer {
@@ -60,21 +60,19 @@ seo_frequency: monthly
         display: block;
         text-align: center;
         margin-top: 100px;
-        color: #74a7c0;
+        color: var(--text-muted);
     }
 
+    /* the header's wooden Play button, at the title's size */
     #playLevelButton {
-        border: 1px solid #74a7c0;
-        padding: 4px;
-        border-radius: 8px;
         display: inline-block;
-        background: #d8f3ff;
-        font: 16px Helvetica, Arial, sans-serif;
-        vertical-align: top;
-    }
-    #playLevelButton:hover {
-        background: #65a0bd;
-        text-decoration: none;
+        vertical-align: middle;
+        height: 40px;
+        padding: 0 6px;
+        border-width: 12px;
+        border-image-width: 12px;
+        line-height: 14px;
+        font-size: 18px;
     }
 
     .loader {
@@ -95,25 +93,25 @@ seo_frequency: monthly
             box-shadow: 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
         }
         12% {
-            box-shadow: 100px 0 #74a7c0, 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+            box-shadow: 100px 0 #b89a82, 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
         }
         25% {
-            box-shadow: 110px 0 #74a7c0, 100px 0 #74a7c0, 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+            box-shadow: 110px 0 #b89a82, 100px 0 #b89a82, 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
         }
         36% {
-            box-shadow: 120px 0 #74a7c0, 110px 0 #74a7c0, 100px 0 #74a7c0, 0px 0 rgba(255, 255, 255, 0);
+            box-shadow: 120px 0 #b89a82, 110px 0 #b89a82, 100px 0 #b89a82, 0px 0 rgba(255, 255, 255, 0);
         }
         50% {
-            box-shadow: 130px 0 #74a7c0, 120px 0 #74a7c0, 110px 0 #74a7c0, 100px 0 #74a7c0;
+            box-shadow: 130px 0 #b89a82, 120px 0 #b89a82, 110px 0 #b89a82, 100px 0 #b89a82;
         }
         62% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 130px 0 #74a7c0, 120px 0 #74a7c0, 110px 0 #74a7c0;
+            box-shadow: 200px 0 rgba(255, 255, 255, 0), 130px 0 #b89a82, 120px 0 #b89a82, 110px 0 #b89a82;
         }
         75% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 130px 0 #74a7c0, 120px 0 #74a7c0;
+            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 130px 0 #b89a82, 120px 0 #b89a82;
         }
         87% {
-            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 130px 0 #74a7c0;
+            box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 130px 0 #b89a82;
         }
         100% {
             box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0);
@@ -131,7 +129,7 @@ seo_frequency: monthly
 <div id="content" style="display: none">
     <div class="titleLayout">
         <h2 id="header-nav" class="navtext"><a href="/level-stats-index/">« Level statistics</a></h2>
-        <h1><span id="title"></span> <a id="playLevelButton">» Play Level</a></h1>
+        <h1><span id="title"></span> <a id="playLevelButton" class="wooden-button">Play level</a></h1>
 
         <h2 id="subtitle" class="navtext"></h2>
     </div>
@@ -165,6 +163,7 @@ seo_frequency: monthly
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 
+{% include relative-date.html %}
 <script>
     const params = new URLSearchParams(window.location.search);
     const QUERY_PARAMS = {
@@ -264,14 +263,14 @@ seo_frequency: monthly
                 DOM.hardStatsTitle.innerText = `won`
                 DOM.counters.hardVictoryCount.innerText = percentage(data.outcomes[`won-${fixedAIDifficulty}`], total)
                 DOM.sections.normalStats.style.display = 'none'
-                const hardChartOptions = {highlightIndex: turns - 1, highlightColor: '#ffcc00'}
+                const hardChartOptions = {highlightIndex: turns - 1, highlightColor: '#e0ac2e'}
                 createChart(DOM.charts.hardVictory, data.turnsToVictory[fixedAIDifficulty], hardChartOptions)
                 DOM.sections.hardStats.classList.add('selected')
             } else {
                 DOM.counters.normalVictoryCount.innerText = percentage(data.outcomes['won-normal'], total)
                 DOM.counters.hardVictoryCount.innerText = percentage(data.outcomes['won-hard'], total)
-                const hardChartOptions = difficulty === 'hard' ? {highlightIndex: turns - 1, highlightColor: '#ffcc00'} : {}
-                const normalChartOptions = difficulty === 'normal' ? { highlightIndex: turns - 1, highlightColor: '#cccccc' } : {}
+                const hardChartOptions = difficulty === 'hard' ? {highlightIndex: turns - 1, highlightColor: '#e0ac2e'} : {}
+                const normalChartOptions = difficulty === 'normal' ? { highlightIndex: turns - 1, highlightColor: '#80604a' } : {}
                 createChart(DOM.charts.hardVictory, data.turnsToVictory.hard, hardChartOptions)
                 createChart(DOM.charts.normalVictory, data.turnsToVictory.normal, normalChartOptions)
                 if (difficulty === 'hard' || !difficulty) DOM.sections.hardStats.classList.add('selected')
@@ -288,7 +287,7 @@ seo_frequency: monthly
 
 
     function createChart(element, data, options) {
-        let {highlightIndex = -1, highlightColor = '#ffcc00ff'} = options
+        let {highlightIndex = -1, highlightColor = '#e0ac2e'} = options
         if (highlightIndex<0 || highlightIndex >= data.length) {
             highlightIndex = -1
         }
@@ -309,7 +308,7 @@ seo_frequency: monthly
                     borderColor: 0,
                     borderSkipped: false,
                     borderWidth: ({index}) => (index === highlightIndex) ? 1 : 0,
-                    backgroundColor: ({index}) => (index === highlightIndex) ? highlightColor : '#8cb0c2',
+                    backgroundColor: ({index}) => (index === highlightIndex) ? highlightColor : '#b89a82',
                     datalabels: {
                         color: '#ffffff',
                         anchor: 'end',
@@ -368,16 +367,6 @@ seo_frequency: monthly
         });
     }
 
-    function getRelativeDate(isoDate) {
-        const date = new Date(isoDate)
-        const now = new Date()
-        const diff = now - date
-
-        if (now.toDateString() === date.toDateString()) return 'today'
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24))
-        if (days <= 1) return 'yesterday'
-        return `${days} days ago`
-    }
 
 </script>
 </body>

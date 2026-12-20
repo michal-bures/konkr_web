@@ -1,7 +1,8 @@
 <script>
   // "today", "yesterday" or "N days ago" for a date: <time class="relative-date"> elements (the release dates on
-  // /releases/) turn into it, their full date as a tooltip, while they're less than 30 days old; older ones keep
-  // the full date. A date without a time is that day in the reader's own calendar, not midnight UTC
+  // /releases/, the roadmap's last update) turn into it, their full date as a tooltip, while they're less than 30 days
+  // old; older ones keep the full date. The level statistics call getRelativeDate for when their data was exported.
+  // A date without a time is that day in the reader's own calendar, not midnight UTC
   function parseDate(isoDate) {
     const dateOnly = /^\d{4}-\d{2}-\d{2}$/.exec(isoDate)
     return dateOnly ? new Date(isoDate + 'T00:00:00') : new Date(isoDate)

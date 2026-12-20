@@ -24,7 +24,7 @@ You can enter sandbox mode in a few different ways:
 - when you run out of rewinds and want to rewind anyway, the game offers you a switch to sandbox; for expedition levels, this is available only after your first real victory
 
 </div>
-<img src="/img/blog/sandbox-mode.png" alt="Sandbox mode"/>
+{% include painting.html src="/img/blog/sandbox-mode.png" alt="Sandbox mode" %}
 </div>
 
 ## New Rewind controls
@@ -35,7 +35,7 @@ You can enter sandbox mode in a few different ways:
 The rewind screen now comes with hotkeys (A/D or arrow keys to navigate, E to confirm) and a clickable timeline for easier navigation.
 
 </div>
-<img src="/img/blog/rewind-controls.png" alt="Rewind controls"/>
+{% include painting.html src="/img/blog/rewind-controls.png" alt="Rewind controls" %}
 </div>
 
 ## New Replay viewer features
@@ -49,7 +49,7 @@ The rewind screen now comes with hotkeys (A/D or arrow keys to navigate, E to co
 - Hit the menu button or escape to bring up the level menu with details about the level and the replay
 
 </div>
-<img src="/img/blog/replay-history-chart.png" alt="Replay history chart"/>
+{% include painting.html src="/img/blog/replay-history-chart.png" alt="Replay history chart" %}
 </div>
 
 ## Other quality of life improvements
@@ -64,7 +64,7 @@ The rewind screen now comes with hotkeys (A/D or arrow keys to navigate, E to co
 - More (a lot more) little things in the full [changelog](/changelog)
 
 </div>
-<img src="/img/blog/chronicles-phone.png" alt="Chronicles on the My Realm screen"/>
+{% include painting.html src="/img/blog/chronicles-phone.png" alt="Chronicles on the My Realm screen" %}
 </div>
 
 ## Next up
