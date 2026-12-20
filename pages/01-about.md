@@ -40,7 +40,7 @@ explain the error of my ways to me.
 </div>
 
 <div class="member">
-<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<img class="member-shield" src="/img/community/adamjarm-shield.svg" alt=""/>
 <div class="member-body" markdown="1">
 
 ### adamjarm
@@ -65,7 +65,7 @@ Adamjarm joined in 2023 and since then contributed more high quality custom leve
 </div>
 
 <div class="member">
-<img class="member-shield" src="/img/community/default-shield.svg" alt=""/>
+<img class="member-shield" src="/img/community/tridwoxi-shield.svg" alt=""/>
 <div class="member-body" markdown="1">
 
 ### Tridwoxi
