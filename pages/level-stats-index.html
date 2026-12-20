@@ -2,7 +2,7 @@
 layout: default
 title: Level Statistics
 short_title: Level Stats
-description: Level Statistics
+description: How many players win each Konkr level on each difficulty, and how they rate it.
 permalink: /level-stats-index/
 seo_priority: 0.1
 seo_frequency: monthly
@@ -59,14 +59,18 @@ seo_frequency: monthly
         const response = await fetch(`{{ site.konkr_data_url }}/stats/levels-index.json`)
         const data = await response.json()
         console.log('DATA', data)
-        DOM.subtitle.innerHTML = `last updated <abbr title='${new Date(data.metadata.generatedAt).toString()}'>${getRelativeDate(data.metadata.generatedAt)}`
+        DOM.subtitle.innerHTML = lastUpdated(data.metadata.generatedAt)
         const html = createLevelsIndexHtmlReport(data)
         DOM.levelStatsTable.innerHTML = html
     }
 
     function createLevelsIndexHtmlReport(levelsIndex) {
         return levelsIndex.expeditions.map(expedition => {
-            const header = createHeaderRow(expedition.name)
+            // the expedition page has nothing to show without completions
+            const title = expedition.completions
+                ? `<a href="/expedition-stats/?id=${encodeURIComponent(expedition.id)}">${expedition.name}</a>`
+                : expedition.name
+            const header = createHeaderRow(title)
             const levelRows = expedition.levels.map(level => {
                 const wonHardPct = Math.round((level.outcomes['won-hard'] ?? 0) / level.totalPlayers * 100)
                 const wonNormalPct = Math.round((level.outcomes['won-normal'] ?? 0) / level.totalPlayers * 100)
