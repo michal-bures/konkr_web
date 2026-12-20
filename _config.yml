@@ -15,6 +15,9 @@ excerpt_separator: <!-- excerpt-end -->
 # Posts are served without .html, as Netlify's Pretty URLs used to rewrite their links
 permalink: /:categories/:year/:month/:day/:title
 
+# jekyll serve: localhost rather than Jekyll's default 127.0.0.1, the origin the game's dev builds and Firebase sign-in accept
+host: localhost
+
 # Build settings
 markdown: kramdown
 highlighter: true
