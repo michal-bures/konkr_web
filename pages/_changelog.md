@@ -1,6 +1,10 @@
 
 
 ---
+v2.39.2 <small>released 2026-12-23</small>
+- bugfix: mana from killed zombies and blocked haunted towns now goes only to a Lair in a connected province, never to one that's cut off
+
+---
 v2.39.1 <small>released 2026-12-20</small>
 - bugfix: holding a present now marks the towns you can give it to, and every empty tile you can drop it on
 - bugfix: the AI no longer offers to surrender to a player whose land is mostly secret paths, swamps or forests
