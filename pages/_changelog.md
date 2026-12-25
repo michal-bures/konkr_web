@@ -1,6 +1,29 @@
 
 
 ---
+v2.39.4 <small>released 2026-12-25</small>
+- the green flag in front of a town shows only when the town can afford something the island sells (Thanks @Tridwoxi)
+- dropdown lists open upward when there's more room above them, such as the map editor's hero Variant on phones (Thanks @water_noob)
+- on phones, long-press a hex you can take to muster a unit there, or a free tile of your province to gather its idle units around it
+- rivals and shift-click merge loyal units on islands without an economy (Thanks @Sylphie)
+- minor: the seasonal theme setting carries the season's name, such as Christmas theme, and describes only that season
+- bugfix: Cancel Rewind goes back to the results screen when the rewind started there (Thanks @PositronicBranez)
+- bugfix: shift-click no longer previews a merge of loyal units that it won't make (Thanks @Tridwoxi)
+- bugfix: shift-click and muster no longer crash the game on islands that don't sell villagers, such as Salient Night
+- bugfix: a rival's face moving to another town no longer crashes the game when its province falls at the same moment
+- bugfix: the game starts even when non-essential sounds fail to download
+- minor bugfix: on phones, the shop's units no longer stand right in front of each other when they fill two rows
+- minor bugfix: on short screens the victory screen moves the island's buttons to the top right corner of its card, out from under the shield (Thanks @PositronicBranez)
+- minor bugfix: an island whose goal is to defeat a unit names the unit instead of saying "undefined" when its map has no goal text (Thanks @PositronicBranez)
+- minor bugfix: reloading the game after a graphics reset during a rival's turn no longer shows an error
+- minor bugfix: fixed typo in author name for some Mapmakers Archipelago islands (Thanks @ззззз, sorry @adamjarm)
+- minor bugfix: the map editor's Add New Modifier list no longer shows a checkmark next to the first gimmick after opening Gimmicks... (Thanks @ззззз)
+- minor bugfix: the map editor's Christmas tree tool fits its button (Thanks @Tridwoxi)
+- minor bugfix: the map editor's unclaimed land swatch shows the theme's land color, white in the Christmas theme (Thanks @PositronicBranez)
+- minor bugfix: the map editor's name field stays empty for an unnamed island instead of filling in "Unknown Island" (Thanks @Tridwoxi)
+- minor bugfix: dragging a loyal unit in the map editor shows it as loyal (Thanks @Tridwoxi)
+
+---
 v2.39.2 <small>released 2026-12-23</small>
 - bugfix: mana from killed zombies and blocked haunted towns now goes only to a Lair in a connected province, never to one that's cut off
 
