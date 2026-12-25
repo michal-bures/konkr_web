@@ -1,6 +1,12 @@
 
 
 ---
+v2.39.5 <small>released 2026-12-25</small>
+- the defeat screen puts Rewind as the big default button if you still have rewinds left
+- on phones, a long press on a free tile of your province buys a villager there when no idle unit can come
+- minor: units gathered by a long press jump all at once
+
+---
 v2.39.4 <small>released 2026-12-25</small>
 - the green flag in front of a town shows only when the town can afford something the island sells (Thanks @Tridwoxi)
 - dropdown lists open upward when there's more room above them, such as the map editor's hero Variant on phones (Thanks @water_noob)
