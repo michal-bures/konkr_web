@@ -10,13 +10,13 @@ seo_frequency: monthly
 
 ---
 
-**When is the next update coming? What's planned?**
+**When is the next update coming?**
 {: .faq-question}
  
 Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
 [Join the discord server]({{ site.discord_link }}) to see what I'm working on at the moment and chat about it.
 
-These are my main priorities, roughly in this order, starting with what I'm working on now. None of it is set in stone, so don't get too attached 😇
+Below are my main priorities at the moment, starting with what I'm working on now. None of it is set in stone, so don't get too attached 😇.
 
 <ol class="horizon-path">
   <li class="horizon-step">
@@ -29,7 +29,7 @@ These are my main priorities, roughly in this order, starting with what I'm work
   </li>
   <li class="horizon-step">
     <h3>Endgame content</h3>
-    <p>A new random map generator with finer controls, procedurally generated weekly expeditions, achievements and other long-term progression.</p>
+    <p>A new random map generator with finer controls, procedurally generated weekly expeditions, achievements and other forms of long-term progression.</p>
   </li>
   <li class="horizon-step">
     <h3>More to discover</h3>
