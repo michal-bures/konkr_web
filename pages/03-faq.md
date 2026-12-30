@@ -16,9 +16,13 @@ seo_frequency: monthly
 Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
 [Join the discord server]({{ site.discord_link }}) to see what I'm working on at the moment and chat about it.
 
-These are my main priorities for the longer run, roughly in this order. None of it is set in stone, so don't get too attached 😇
+These are my main priorities, roughly in this order, starting with what I'm working on now. None of it is set in stone, so don't get too attached 😇
 
 <ol class="horizon-path">
+  <li class="horizon-step">
+    <h3>Foreign Realms</h3>
+    <p>Publish the islands you build, and find, play and rate islands other players made.</p>
+  </li>
   <li class="horizon-step">
     <h3>Smoother and faster</h3>
     <p>Performance all over the game, especially the AI. A faster AI also lets me test generated maps with simulated games.</p>
