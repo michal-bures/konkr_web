@@ -165,6 +165,64 @@ img.inline-icon {
     margin-bottom: $spacing-unit * 0.25;
 }
 
+// The FAQ's long-term roadmap (pages/03-faq.md, from the roadmap branch's On the Horizon): the priorities as numbered
+// steps along one path, fading out after the last step
+$horizon-marker: 30px;
+
+.horizon-path {
+    list-style: none;
+    counter-reset: horizon;
+    position: relative;
+    margin: $spacing-unit * 0.75 0 $spacing-unit;
+    padding-left: $horizon-marker + $spacing-unit * 0.5;
+
+    // the path, from the first marker past the last one
+    &::before {
+        content: '';
+        position: absolute;
+        left: $horizon-marker * 0.5 - 1px;
+        top: $horizon-marker * 0.5;
+        bottom: -$spacing-unit * 0.75;
+        width: 2px;
+        background: linear-gradient(var(--line) 85%, transparent);
+    }
+}
+
+.horizon-step {
+    counter-increment: horizon;
+    position: relative;
+    margin-bottom: $spacing-unit * 0.75;
+
+    &::before {
+        content: counter(horizon);
+        position: absolute;
+        left: -$horizon-marker - $spacing-unit * 0.5;
+        top: -3px;
+        width: $horizon-marker;
+        height: $horizon-marker;
+        box-sizing: border-box;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--card-strong);
+        font-weight: bold;
+        font-size: 15px;
+        line-height: $horizon-marker - 4px;
+        text-align: center;
+        color: $text-color;
+    }
+
+    h3 {
+        font-family: $base-font-family;
+        font-weight: bold;
+        font-size: 1.1em;
+        margin: 0 0 $spacing-unit * 0.15;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
 // the FAQ's closing line, under the last separator like a question
 .faq-more {
     margin-top: $spacing-unit * 0.75;
