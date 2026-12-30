@@ -10,16 +10,11 @@ seo_frequency: monthly
 
 ---
 
-**When is the next update coming?**
+**When is the next update coming? What's planned?**
 {: .faq-question}
  
 Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
 [Join the discord server]({{ site.discord_link }}) to see what I'm working on at the moment and chat about it.
-
----
-
-**What's planned for the future?**
-{: .faq-question}
 
 These are my main priorities for the longer run, roughly in this order. None of it is set in stone, so don't get too attached 😇
 
