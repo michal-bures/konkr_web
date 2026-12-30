@@ -255,20 +255,22 @@ seo_frequency: monthly
             DOM.subtitle.innerHTML = `last updated <abbr title='${new Date(generatedAt).toString()}'>${getRelativeDate(generatedAt)}`
 
 
-            const total = data.outcomes.lost + data.outcomes['won-normal'] + data.outcomes['won-hard']
+            // A level with a fixed difficulty can lack the other difficulty's key: count it as 0, not NaN
+            const outcomes = {lost: 0, 'won-normal': 0, 'won-hard': 0, ...data.outcomes}
+            const total = outcomes.lost + outcomes['won-normal'] + outcomes['won-hard']
 
-            DOM.counters.defeatCount.innerText = percentage(data.outcomes.lost, total)
+            DOM.counters.defeatCount.innerText = percentage(outcomes.lost, total)
 
             if (fixedAIDifficulty) {
                 DOM.hardStatsTitle.innerText = `won`
-                DOM.counters.hardVictoryCount.innerText = percentage(data.outcomes[`won-${fixedAIDifficulty}`], total)
+                DOM.counters.hardVictoryCount.innerText = percentage(outcomes[`won-${fixedAIDifficulty}`], total)
                 DOM.sections.normalStats.style.display = 'none'
                 const hardChartOptions = {highlightIndex: turns - 1, highlightColor: '#e0ac2e'}
                 createChart(DOM.charts.hardVictory, data.turnsToVictory[fixedAIDifficulty], hardChartOptions)
                 DOM.sections.hardStats.classList.add('selected')
             } else {
-                DOM.counters.normalVictoryCount.innerText = percentage(data.outcomes['won-normal'], total)
-                DOM.counters.hardVictoryCount.innerText = percentage(data.outcomes['won-hard'], total)
+                DOM.counters.normalVictoryCount.innerText = percentage(outcomes['won-normal'], total)
+                DOM.counters.hardVictoryCount.innerText = percentage(outcomes['won-hard'], total)
                 const hardChartOptions = difficulty === 'hard' ? {highlightIndex: turns - 1, highlightColor: '#e0ac2e'} : {}
                 const normalChartOptions = difficulty === 'normal' ? { highlightIndex: turns - 1, highlightColor: '#80604a' } : {}
                 createChart(DOM.charts.hardVictory, data.turnsToVictory.hard, hardChartOptions)
