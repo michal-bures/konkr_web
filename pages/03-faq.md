@@ -18,6 +18,18 @@ Hopefully soon 😉. This is a one-man hobby project, so I work on it when I hav
 
 ---
 
+**What's planned for the future?**
+{: .faq-question}
+
+These are my main priorities for the longer run, roughly in this order. None of it is set in stone, so don't get too attached 😇
+
+1. **Smoother and faster:** performance all over the game, especially the AI. A faster AI also lets me test generated maps with simulated games.
+2. **Endgame content:** a new random map generator with finer controls, procedurally generated weekly expeditions, achievements and other long-term progression.
+3. **More to discover:** new terrain and objects, more varied victory goals and more eye candy.
+4. **New expeditions:** brand new core expeditions that follow the Tutorial and introduce all the new features at just the right pace.
+
+---
+
 **Multiplayer when?**
 {: .faq-question}
 
