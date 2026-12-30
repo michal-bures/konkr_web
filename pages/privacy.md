@@ -21,6 +21,7 @@ seo_frequency: monthly
  </li>
  <li>Other than the email, I don't collect or store any other personally identifiable information. </li>
  <li>I do collect <b>usage statistics</b> and <b>crash logs</b> when you play the game. These don't include your name or IP address. You can turn the usage statistics off in the game's settings, under <b>Privacy</b>.</li>
+ <li>When you ask me for help, I can look up your account, progress, islands, usage statistics, feedback and crash logs to find out what went wrong. I use an AI assistant for some of this work (see 3.5).</li>
 </ul>
 </div>
 
@@ -50,11 +51,17 @@ seo_frequency: monthly
  * If you subscribe to news emails in the game, I send you news about Konkr a few times a year (see News emails below).
  * Your email address will not be used for any other purposes than the ones listed above.
 
-2.2 **Anonymized usage metrics** are collected, because they offer valuable insight into the way real users interact
+2.2 **Usage statistics** are collected, because they offer valuable insight into the way real users interact
      with the game. This in turns allows me to improve the user experience, balance game difficulty and in general make more informed
-     design decisions when improving the game.
+     design decisions when improving the game. The statistics I publish, such as how many players win a level, are counts that
+     never show any single player.
 
-2.3 **Crash logs** are sent automatically when an unexpected error is encountered and you see a red error notification popup. 
+2.3 **Support.** Usage statistics carry your browser's random id, or your account's id if you sign in, so I can link them to your
+     account. When you contact me about a problem, or when something breaks for you, I may look up your account together with
+     your progress, islands, usage statistics, feedback messages and crash logs, to find out what happened and fix it. I do this only
+     to help you or to fix the game, never to market to you.
+
+2.4 **Crash logs** are sent automatically when an unexpected error is encountered and you see a red error notification popup. 
      This helps me detect, reproduce, analyze and hopefully fix bugs in the game.
 
 ### 3. Disclosure to third parties
@@ -67,9 +74,15 @@ seo_frequency: monthly
  My server never reads or keeps your IP address, and the only email in them is one you add to a feedback message.
    
 3.3 **Crash logs** are processed by Sentry.io (usage governed by [Sentry privacy policy](https://sentry.io/privacy/)).
- These do **not** contain emails, IP addresses or any other personally identifiable information.
+ These do **not** contain emails, IP addresses or your name. They carry the same random id as your usage statistics, so I can
+ match a crash to what happened before it.
 
 3.4 **Feedback** you send in the game goes to a private channel on [Discord](https://discord.com/privacy), where I read it, including the email if you add one.
+
+3.5 **AI assistant.** I use Claude, an AI assistant by [Anthropic](https://www.anthropic.com), to help me run the game:
+ to answer support requests, investigate bugs and analyze usage statistics. While it helps me, Claude can see the data described
+ in this policy, your email included. Anthropic handles it under its [privacy policy](https://www.anthropic.com/legal/privacy)
+ and doesn't use it to train its models.
 
 ### Usage statistics
 
