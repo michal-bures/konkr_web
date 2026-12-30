@@ -16,7 +16,7 @@ seo_frequency: monthly
 Hopefully soon 😉. This is a one-man hobby project, so I work on it when I have the spare time and motivation.
 [Join the discord server]({{ site.discord_link }}) to see what I'm working on at the moment and chat about it.
 
-Below are my main priorities at the moment, starting with what I'm working on now. None of it is set in stone, so don't get too attached 😇.
+Below are my current top priorities, starting with what I'm working on now. None of it is set in stone, so don't get too attached 😇.
 
 <ol class="horizon-path">
   <li class="horizon-step">
