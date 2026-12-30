@@ -22,7 +22,7 @@ A GitHub Action in the game repo (`publish.yml`) pushes commits here titled `rel
 - `pages/_changelog.md`: gets the new release's changelog entry prepended
 - `generated.txt`: timestamp of the last publish
 
-`_site/` is gitignored except `_site/releases/`; `keep_files: releases` in `_config.yml` stops Jekyll from wiping it on build. Releases are big (~250 MB), so old versions get pruned by hand now and then.
+`_site/` is gitignored except `_site/releases/`; `keep_files: releases` in `_config.yml` stops Jekyll from wiping it on build. Releases are big (~250 MB), so old versions get pruned by hand now and then. Installed apps (Android, iOS, desktop) set up before konkr2 PR #581 still launch the release folder they were installed from, until `scripts/unpin-release-installs.mjs` (already run over every release up to 2.39.5) moves them to `/`: Android does it on a manifest update days later, iOS on its next launch. Pruning a folder breaks the installs still pinned to it, so prune only releases telemetry shows no installed app on.
 
 Hand edits to `_includes/game.html` (e.g. the `display: none` on `#news-box`) get overwritten by the next auto-publish. Persistent changes belong in the game repo's template.
 

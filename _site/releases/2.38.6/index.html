@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang='en'>
 <head>
+    <script>
+        window.konkrMovingToCurrentRelease = window.navigator.standalone === true
+            && /^\/releases\/\d+\.\d+\.\d+\//.test(window.location.pathname)
+        if (window.konkrMovingToCurrentRelease) {
+            window.location.replace(window.location.pathname.replace(/^\/releases\/[^/]+\//, '/')
+                + window.location.search + window.location.hash)
+        }
+    </script>
 
     <base href='/releases/2.38.6/'>
     <meta charset='UTF-8'>
