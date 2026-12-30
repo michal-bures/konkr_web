@@ -1,7 +1,7 @@
 <script>
   // "today", "yesterday" or "N days ago" for a date: <time class="relative-date"> elements (the release dates on
   // /releases/, the roadmap's last update) turn into it, their full date as a tooltip, while they're less than 30 days
-  // old; older ones keep the full date. The level statistics call getRelativeDate for when their data was exported.
+  // old; older ones keep the full date. The stats pages show when their data was exported with lastUpdated.
   // A date without a time is that day in the reader's own calendar, not midnight UTC
   function parseDate(isoDate) {
     const dateOnly = /^\d{4}-\d{2}-\d{2}$/.exec(isoDate)
@@ -18,6 +18,10 @@
     const days = getDaysAgo(date)
     if (days <= 1) return 'yesterday'
     return `${days} days ago`
+  }
+
+  function lastUpdated(isoDate) {
+    return `last updated <abbr title='${new Date(isoDate).toString()}'>${getRelativeDate(isoDate)}</abbr>`
   }
 
   window.addEventListener('DOMContentLoaded', function () {
