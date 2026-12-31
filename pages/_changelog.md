@@ -1,6 +1,10 @@
 
 
 ---
+v2.39.7 <small>released 2026-12-31</small>
+- bugfix: fix an error occasionally popping up during play when tile highlights change
+
+---
 v2.39.6 <small>released 2026-12-31</small>
 - phones: the bottom panel is visually cleaner and stays up during rivals' turns
 - phones: new actions triggered by long press: summon all available units to a free tile in your province, auto-merge and buy units to attack a conquerable tile
