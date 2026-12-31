@@ -1,6 +1,24 @@
 
 
 ---
+v2.39.6 <small>released 2026-12-31</small>
+- phones: the bottom panel is visually cleaner and stays up during rivals' turns
+- phones: new actions triggered by long press: summon all available units to a free tile in your province, auto-merge and buy units to attack a conquerable tile
+- muster dots: with spyglass mode on, tiles that are conquerable only in muster-mode are marked with a small dot (can be turned off in the settings -> spyglass)
+- phones get a small fullscreen toggle button in the top-right corner, in place of the big "Enter Fullscreen" prompt; this also replaces the full screen toggle in settings
+- on phones, muster mode always stays on until you leave it (lock button is gone)
+- the spyglass's map coin counts can now be turned off, leaving just the muster dots
+- Undo now just puts back the unit you hold, or leaves muster mode, like Back, instead of also taking back your last move
+- minor: on phones, the first tutorial starts with the bottom panel out of sight
+- minor: tapping anywhere closes a help tooltip in the settings, and its ? icon is easier to hit on phones
+- minor: clearer help texts in the Theme and Privacy settings
+- bugfix: on phones in fullscreen mode, titles, the tutorial and buttons stay clear of the camera cutout and the rounded screen corners
+- bugfix: Konkr installed as an app on anroid now starts the latest version instead of staying on the one it was installed with
+- bugfix: Android's Back button now works properly (no longer leaves the game from deeper screens, and always asks before leaving from the title screen)
+- bugfix: on phones, a one-line tutorial text no longer leaves the advisor's face hanging out of its panel
+- minor bugfix: a replay file from a modified copy of the game no longer crashes the menu, it's refused on import instead
+
+---
 v2.39.5 <small>released 2026-12-25</small>
 - the defeat screen puts Rewind as the big default button if you still have rewinds left
 - on phones, a long press on a free tile of your province buys a villager there when no idle unit can come

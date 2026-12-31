@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 
-    <base href='/releases/2.39.5/'>
+    <base href='/releases/2.39.6/'>
     <meta charset='UTF-8'>
     <script>
         // Local builds move from 127.0.0.1 to localhost: localStorage and IndexedDB are per origin, so 127.0.0.1 wouldn't
@@ -12,6 +12,15 @@
             var localhostUrl = new URL(window.location.href)
             localhostUrl.hostname = 'localhost'
             window.location.replace(localhostUrl.href)
+        }
+        // iOS home-screen apps keep the URL they were installed from and never re-read the manifest, so one installed
+        // from a release folder would stay on that release: move it to the home page, which loads the current one.
+        // Android must not: its installs move by a manifest update, which a redirect would stop
+        window.konkrMovingToCurrentRelease = window.navigator.standalone === true
+            && /^\/releases\/\d+\.\d+\.\d+\//.test(window.location.pathname)
+        if (window.konkrMovingToCurrentRelease) {
+            window.location.replace(window.location.pathname.replace(/^\/releases\/[^/]+\//, '/')
+                + window.location.search + window.location.hash)
         }
     </script>
     <script>
@@ -84,9 +93,9 @@
             }
         })()
     </script>
-  <script type="module" crossorigin src="./index-DoSsFKLg.js"></script>
-  <link rel="modulepreload" crossorigin href="./rolldown-runtime-SbvCqo7Z.js">
-  <link rel="modulepreload" crossorigin href="./vendors-BO4ljnqH.js">
+  <script type="module" crossorigin src="./index-P5GdJXD-.js"></script>
+  <link rel="modulepreload" crossorigin href="./rolldown-runtime-B7KY7dUT.js">
+  <link rel="modulepreload" crossorigin href="./vendors-dOylWTop.js">
 </head>
 <body class='center-screen'>
 <div id='footer-placeholder'>
@@ -158,7 +167,7 @@
     }
 </script>
 <script>
-    const BUILD_NUMBER = '2.39.5'
+    const BUILD_NUMBER = '2.39.6'
     const BUILD_LABEL = ''
     const SW_ENABLE = true
 
@@ -191,8 +200,8 @@
                          Or don't, I'm not your boss, but proceed with caution.</p>`
     }
 
-    // otherwise the script above shows why the game can't start, or the page is on its way to localhost
-    if (window.konkrBrowserSupported && !window.konkrMovingToLocalhost) {
+    // otherwise the script above shows why the game can't start, or the page is on its way to localhost or the home page
+    if (window.konkrBrowserSupported && !window.konkrMovingToLocalhost && !window.konkrMovingToCurrentRelease) {
         setLoadingStatus('loading game...')
         window.addEventListener('DOMContentLoaded', () => boot())
     }
