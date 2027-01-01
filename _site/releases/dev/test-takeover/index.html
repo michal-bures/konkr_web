@@ -5,6 +5,25 @@
     <base href='/releases/dev/test-takeover/'>
     <meta charset='UTF-8'>
     <script>
+        // Local builds move from 127.0.0.1 to localhost: localStorage and IndexedDB are per origin, so 127.0.0.1 wouldn't
+        // show the progress and islands made on localhost, and Firebase sign-in accepts only localhost
+        window.konkrMovingToLocalhost = 'test' === 'local' && window.location.hostname === '127.0.0.1'
+        if (window.konkrMovingToLocalhost) {
+            var localhostUrl = new URL(window.location.href)
+            localhostUrl.hostname = 'localhost'
+            window.location.replace(localhostUrl.href)
+        }
+        // iOS home-screen apps keep the URL they were installed from and never re-read the manifest, so one installed
+        // from a release folder would stay on that release: move it to the home page, which loads the current one.
+        // Android must not: its installs move by a manifest update, which a redirect would stop
+        window.konkrMovingToCurrentRelease = window.navigator.standalone === true
+            && /^\/releases\/\d+\.\d+\.\d+\//.test(window.location.pathname)
+        if (window.konkrMovingToCurrentRelease) {
+            window.location.replace(window.location.pathname.replace(/^\/releases\/[^/]+\//, '/')
+                + window.location.search + window.location.hash)
+        }
+    </script>
+    <script>
         // ?noLocalStorage and ?noIndexedDB take storage away before anything else runs, as blocked site data and some
         // private modes and embedded frames do (docs/dev/debugging.md). Not in releases. ES5, like the browser check
         (function () {
@@ -26,7 +45,7 @@
         })()
     </script>
     <meta name='description'
-          content='A free turn-based strategy game that runs in your browser. Expand your kingdom, build up your economy and crush your enemies!'>
+          content='Simple rules, deep strategy. Balance attack, defense and economy as you pit your kingdom against vicious rivals, lawless bandits and… zombies?'>
     <meta name='keywords'
           content='konkr, konkr.io, game, strategy, turn-based, web game, online game, html5, fun, phaser'>
     <meta
@@ -38,6 +57,7 @@
     <link rel='canonical' href='https://www.konkr.io/'>
     <link rel='icon' type='image/png' sizes='16x16' href='./icons/channel-16.png'>
     <link rel='icon' type='image/png' sizes='32x32' href='./icons/channel-32.png'>
+    <link rel='icon' type='image/png' sizes='192x192' href='./icons/regular-192.png'>
     <link rel='apple-touch-icon' href='./icons/regular-192.png'>
     <link rel='manifest' href='./manifest.json'>
 
@@ -73,9 +93,9 @@
             }
         })()
     </script>
-  <script type="module" crossorigin src="./index-C8Kk4kTb.js"></script>
-  <link rel="modulepreload" crossorigin href="./rolldown-runtime-B37Lmtnp.js">
-  <link rel="modulepreload" crossorigin href="./vendors-NGB8rArg.js">
+  <script type="module" crossorigin src="./index-Bjhamkk5.js"></script>
+  <link rel="modulepreload" crossorigin href="./rolldown-runtime-F3oBmS37.js">
+  <link rel="modulepreload" crossorigin href="./vendors-BpJXlHXX.js">
 </head>
 <body class='center-screen'>
 <div id='footer-placeholder'>
@@ -147,7 +167,7 @@
     }
 </script>
 <script>
-    const BUILD_NUMBER = '2.38.7-build-53127949889'
+    const BUILD_NUMBER = '2.39.7-build-53128522271'
     const BUILD_LABEL = 'test-takeover'
     const SW_ENABLE = true
 
@@ -180,8 +200,8 @@
                          Or don't, I'm not your boss, but proceed with caution.</p>`
     }
 
-    // otherwise the script above shows why the game can't start
-    if (window.konkrBrowserSupported) {
+    // otherwise the script above shows why the game can't start, or the page is on its way to localhost or the home page
+    if (window.konkrBrowserSupported && !window.konkrMovingToLocalhost && !window.konkrMovingToCurrentRelease) {
         setLoadingStatus('loading game...')
         window.addEventListener('DOMContentLoaded', () => boot())
     }
